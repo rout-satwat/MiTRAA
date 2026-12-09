@@ -1,0 +1,95 @@
+{
+  "_readme": "Edit the text below with your real MiTRAA product details. To use your own voice, drop an audio file (mp3/m4a/wav) at the 'audio' path shown. If a file is missing, the phone reads the text aloud with its built-in voice instead.",
+
+  "brand": {
+    "name": "MiTRAA",
+    "logo": "static/assets/mitraa-logo.png",
+    "color": "#3F37C9"
+  },
+
+  "intro": {
+    "bubble": "Hi!",
+    "bubbleDelayMs": 700,
+    "languagesDelayMs": 2200
+  },
+
+  "languageOrder": ["en", "hi", "or", "te"],
+
+  "languages": {
+    "en": {
+      "name": "English",
+      "symbol": "A",
+      "speechLang": "en-IN",
+      "confirm":  { "text": "Great! You chose English.", "audio": "static/audio/en/confirm.mp3" },
+      "product":  { "label": "Product", "text": "Tap the big button to learn about our product.", "audio": "static/audio/en/product.mp3" },
+      "steps": [
+        { "icon": "box",    "title": "What is it?",   "text": "This is the MiTRAA product. It makes your everyday work easier.", "audio": "static/audio/en/step1.mp3" },
+        { "icon": "hand",   "title": "How to use it", "text": "Just press the button and listen to the penguin.",               "audio": "static/audio/en/step2.mp3" },
+        { "icon": "star",   "title": "Benefits",      "text": "Save time, save money, and learn easily.",                        "audio": "static/audio/en/step3.mp3" }
+      ],
+      "faq": [
+        { "id": "price", "icon": "coin", "question": "Price?", "keywords": ["price", "cost", "how much", "rate"], "text": "Please ask your MiTRAA helper for today's price.", "audio": null },
+        { "id": "help",  "icon": "phone", "question": "Help?",  "keywords": ["help", "call", "contact", "support"], "text": "You can call the MiTRAA helpline any time for help.", "audio": null }
+      ],
+      "fallback": { "text": "Sorry, I did not understand. Tap a picture below to ask.", "audio": null },
+      "ui": { "listenAgain": "Listen again", "next": "Next", "back": "Back", "ask": "Ask", "home": "Home", "listening": "Listening…", "change": "Language" }
+    },
+
+    "hi": {
+      "name": "हिन्दी",
+      "symbol": "अ",
+      "speechLang": "hi-IN",
+      "confirm":  { "text": "बहुत बढ़िया! आपने हिन्दी चुनी है।", "audio": "static/audio/hi/confirm.mp3" },
+      "product":  { "label": "उत्पाद", "text": "हमारे उत्पाद के बारे में जानने के लिए बड़ा बटन दबाएँ।", "audio": "static/audio/hi/product.mp3" },
+      "steps": [
+        { "icon": "box",  "title": "यह क्या है?",        "text": "यह MiTRAA का उत्पाद है, जो आपके रोज़ के काम को आसान बनाता है।", "audio": "static/audio/hi/step1.mp3" },
+        { "icon": "hand", "title": "कैसे इस्तेमाल करें", "text": "बस बटन दबाएँ और पेंगुइन की बात सुनें।",                          "audio": "static/audio/hi/step2.mp3" },
+        { "icon": "star", "title": "फ़ायदे",             "text": "समय बचाएँ, पैसे बचाएँ और आसानी से सीखें।",                      "audio": "static/audio/hi/step3.mp3" }
+      ],
+      "faq": [
+        { "id": "price", "icon": "coin",  "question": "कीमत?", "keywords": ["कीमत", "दाम", "पैसे", "कितना", "price"], "text": "आज की कीमत के लिए अपने MiTRAA सहायक से पूछें।", "audio": null },
+        { "id": "help",  "icon": "phone", "question": "मदद?",  "keywords": ["मदद", "सहायता", "फ़ोन", "फोन", "help"], "text": "मदद के लिए आप कभी भी MiTRAA हेल्पलाइन पर फ़ोन कर सकते हैं।", "audio": null }
+      ],
+      "fallback": { "text": "माफ़ कीजिए, मैं समझ नहीं पाया। नीचे कोई तस्वीर दबाएँ।", "audio": null },
+      "ui": { "listenAgain": "फिर से सुनें", "next": "आगे", "back": "पीछे", "ask": "पूछें", "home": "होम", "listening": "सुन रहा हूँ…", "change": "भाषा" }
+    },
+
+    "or": {
+      "name": "ଓଡ଼ିଆ",
+      "symbol": "ଅ",
+      "speechLang": "or-IN",
+      "confirm":  { "text": "ବହୁତ ଭଲ! ଆପଣ ଓଡ଼ିଆ ବାଛିଛନ୍ତି।", "audio": "static/audio/or/confirm.mp3" },
+      "product":  { "label": "ଉତ୍ପାଦ", "text": "ଆମ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବା ପାଇଁ ବଡ଼ ବଟନ୍ ଦବାନ୍ତୁ।", "audio": "static/audio/or/product.mp3" },
+      "steps": [
+        { "icon": "box",  "title": "ଏହା କ'ଣ?",         "text": "ଏହା MiTRAA ର ଉତ୍ପାଦ, ଯାହା ଆପଣଙ୍କ ଦୈନନ୍ଦିନ କାମକୁ ସହଜ କରେ।", "audio": "static/audio/or/step1.mp3" },
+        { "icon": "hand", "title": "କିପରି ବ୍ୟବହାର କରିବେ", "text": "କେବଳ ବଟନ୍ ଦବାନ୍ତୁ ଏବଂ ପେଙ୍ଗୁଇନ୍‌ର କଥା ଶୁଣନ୍ତୁ।",              "audio": "static/audio/or/step2.mp3" },
+        { "icon": "star", "title": "ଲାଭ",              "text": "ସମୟ ବଞ୍ଚାନ୍ତୁ, ଟଙ୍କା ବଞ୍ଚାନ୍ତୁ ଏବଂ ସହଜରେ ଶିଖନ୍ତୁ।",          "audio": "static/audio/or/step3.mp3" }
+      ],
+      "faq": [
+        { "id": "price", "icon": "coin",  "question": "ଦାମ?",     "keywords": ["ଦାମ", "ଦର", "ଟଙ୍କା", "କେତେ", "price"], "text": "ଆଜିର ଦାମ ପାଇଁ ଆପଣଙ୍କ MiTRAA ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।", "audio": null },
+        { "id": "help",  "icon": "phone", "question": "ସାହାଯ୍ୟ?", "keywords": ["ସାହାଯ୍ୟ", "ଫୋନ୍", "ଫୋନ", "help"], "text": "ସାହାଯ୍ୟ ପାଇଁ ଯେକୌଣସି ସମୟରେ MiTRAA ହେଲ୍ପଲାଇନକୁ ଫୋନ୍ କରନ୍ତୁ।", "audio": null }
+      ],
+      "fallback": { "text": "କ୍ଷମା କରିବେ, ମୁଁ ବୁଝିପାରିଲି ନାହିଁ। ତଳେ ଏକ ଛବି ଦବାନ୍ତୁ।", "audio": null },
+      "ui": { "listenAgain": "ପୁଣି ଶୁଣନ୍ତୁ", "next": "ଆଗକୁ", "back": "ପଛକୁ", "ask": "ପଚାରନ୍ତୁ", "home": "ହୋମ୍", "listening": "ଶୁଣୁଛି…", "change": "ଭାଷା" }
+    },
+
+    "te": {
+      "name": "తెలుగు",
+      "symbol": "అ",
+      "speechLang": "te-IN",
+      "confirm":  { "text": "చాలా బాగుంది! మీరు తెలుగు ఎంచుకున్నారు.", "audio": null },
+      "product":  { "label": "ఉత్పత్తి", "text": "మా ఉత్పత్తి గురించి తెలుసుకోవడానికి పెద్ద బటన్ నొక్కండి.", "audio": null },
+      "steps": [
+        { "icon": "box",  "title": "ఇది ఏమిటి?",     "text": "ఇది MiTRAA ఉత్పత్తి. ఇది మీ రోజువారీ పనిని సులభం చేస్తుంది.", "audio": null },
+        { "icon": "hand", "title": "ఎలా ఉపయోగించాలి", "text": "బటన్ నొక్కి, పెంగ్విన్ చెప్పేది వినండి.",                    "audio": null },
+        { "icon": "star", "title": "లాభాలు",         "text": "సమయం ఆదా, డబ్బు ఆదా, సులభంగా నేర్చుకోండి.",                 "audio": null }
+      ],
+      "faq": [
+        { "id": "price", "icon": "coin",  "question": "ధర?",   "keywords": ["ధర", "ఎంత", "డబ్బు", "price"], "text": "ఈ రోజు ధర కోసం మీ MiTRAA సహాయకుడిని అడగండి.", "audio": null },
+        { "id": "help",  "icon": "phone", "question": "సహాయం?", "keywords": ["సహాయం", "ఫోన్", "help"], "text": "సహాయం కోసం ఎప్పుడైనా MiTRAA హెల్ప్‌లైన్‌కు ఫోన్ చేయండి.", "audio": null }
+      ],
+      "fallback": { "text": "క్షమించండి, నాకు అర్థం కాలేదు. కింద ఒక బొమ్మను నొక్కండి.", "audio": null },
+      "ui": { "listenAgain": "మళ్ళీ వినండి", "next": "తర్వాత", "back": "వెనుకకు", "ask": "అడగండి", "home": "హోమ్", "listening": "వింటున్నాను…", "change": "భాష" }
+    }
+  }
+}

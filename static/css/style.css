@@ -359,3 +359,40 @@ body.screen-walk .panel { gap: 14px; padding-bottom: max(16px, env(safe-area-ins
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
 }
+
+/* ---------- interactive mascot (3D tilt, sheen, bursts) ---------- */
+.mascot-mover { perspective: 900px; }
+.mascot-body {
+  position: relative; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  transform-style: preserve-3d; will-change: transform;
+}
+.mascot-img { filter: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.mascot-img:focus-visible { outline: 3px dashed var(--c-500); outline-offset: 6px; border-radius: 24px; }
+.mascot-img:active { cursor: grabbing; }
+.mascot-sheen {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 30%),
+              rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 22%, rgba(255,255,255,0) 45%);
+  mix-blend-mode: soft-light;
+}
+.mascot-dizzy {
+  position: absolute; left: 50%; top: 4%; margin-left: -10px;
+  font-size: 22px; color: #F5B700; opacity: 0; pointer-events: none;
+  text-shadow: 0 2px 6px rgba(74,63,194,.25);
+}
+.mascot-fx { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 4; }
+.mascot-particle {
+  position: absolute; font-size: 26px; line-height: 1;
+  transform: translate(-50%, -50%) scale(.3); opacity: 0;
+  animation: mascot-pop 1s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes mascot-pop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .mascot-particle { display: none; } }

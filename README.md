@@ -1,6 +1,6 @@
 # MiTRAA – penguin guide (website)
 
-Live site: https://rout-satwat.github.io/mitraa/
+Live site: https://rout-satwat.github.io/MiTRAA/
 
 This is the plain HTML + CSS + JavaScript version of the MiTRAA app, hosted free on GitHub Pages.
 

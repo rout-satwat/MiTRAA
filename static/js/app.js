@@ -228,7 +228,25 @@ function renderStep(speak) {
   $('dots').innerHTML = L.steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
   $('prev-btn').disabled = step === 0;
   $('next-btn').disabled = step === L.steps.length - 1;
-  if (speak) Voice.play(s, 'idle');
+  if (speak) autoPlayFrom(step);
+}
+
+/* Auto-presentation: speak each service, then hop to the next one (~50 s total).
+   Tapping Back / Next / Listen again / Home simply takes over. */
+let walkToken = 0;
+async function autoPlayFrom(i) {
+  const my = ++walkToken;
+  await Voice.play(L.steps[i], 'idle');
+  if (my !== walkToken || step !== i || document.body.classList.contains('screen-walk') === false) return;
+  if (i < L.steps.length - 1) {
+    await sleep(700);
+    if (my !== walkToken || step !== i) return;
+    step++; mascot.setState('happy');
+    setTimeout(() => { if (my === walkToken) renderStep(true); }, 450);
+  } else {
+    mascot.setState('waving');                       // finished: wave goodbye
+    setTimeout(() => mascot.state === 'waving' && mascot.setState('idle'), 2500);
+  }
 }
 
 async function answer(q) {
@@ -296,8 +314,8 @@ async function boot() {
 
   $('product-btn').addEventListener('click', () => { mascot.setState('happy'); setTimeout(openWalk, 350); });
   $('change-lang').addEventListener('click', () => { lang = null; intro(); });
-  $('home-btn').addEventListener('click', openProduct);
-  $('listen-btn').addEventListener('click', () => Voice.play(L.steps[step], 'idle'));
+  $('home-btn').addEventListener('click', () => { walkToken++; openProduct(); });
+  $('listen-btn').addEventListener('click', () => { walkToken++; Voice.play(L.steps[step], 'idle'); });
   $('prev-btn').addEventListener('click', () => { if (step > 0) { step--; renderStep(true); } });
   $('next-btn').addEventListener('click', () => {
     if (step < L.steps.length - 1) { step++; mascot.setState('happy'); setTimeout(() => renderStep(true), 300); }

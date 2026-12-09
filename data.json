@@ -1,95 +1,395 @@
 {
   "_readme": "Edit the text below with your real MiTRAA product details. To use your own voice, drop an audio file (mp3/m4a/wav) at the 'audio' path shown. If a file is missing, the phone reads the text aloud with its built-in voice instead.",
-
   "brand": {
     "name": "MiTRAA",
     "logo": "static/assets/mitraa-logo.png",
     "color": "#3F37C9"
   },
-
   "intro": {
     "bubble": "Hi!",
     "bubbleDelayMs": 700,
     "languagesDelayMs": 2200
   },
-
-  "languageOrder": ["en", "hi", "or", "te"],
-
+  "languageOrder": [
+    "en",
+    "hi",
+    "or",
+    "te"
+  ],
   "languages": {
     "en": {
       "name": "English",
       "symbol": "A",
       "speechLang": "en-IN",
-      "confirm":  { "text": "Great! You chose English.", "audio": "static/audio/en/confirm.mp3" },
-      "product":  { "label": "Product", "text": "Tap the big button to learn about our product.", "audio": "static/audio/en/product.mp3" },
+      "confirm": {
+        "text": "Great! You chose English.",
+        "audio": "static/audio/en/confirm.mp3"
+      },
+      "product": {
+        "label": "Our Services",
+        "text": "Tap the big button and I will show you our six services.",
+        "audio": "static/audio/en/services_intro.mp3"
+      },
       "steps": [
-        { "icon": "box",    "title": "What is it?",   "text": "This is the MiTRAA product. It makes your everyday work easier.", "audio": "static/audio/en/step1.mp3" },
-        { "icon": "hand",   "title": "How to use it", "text": "Just press the button and listen to the penguin.",               "audio": "static/audio/en/step2.mp3" },
-        { "icon": "star",   "title": "Benefits",      "text": "Save time, save money, and learn easily.",                        "audio": "static/audio/en/step3.mp3" }
+        {
+          "icon": "ai",
+          "title": "Generative AI Solutions",
+          "text": "We build smart AI assistants, chatbots and content tools that understand your business and save hours of work every day.",
+          "audio": "static/audio/en/service1.mp3"
+        },
+        {
+          "icon": "web",
+          "title": "Web & Mobile Apps",
+          "text": "We design and build fast, beautiful websites and mobile apps for Android and iPhone that your customers will love to use.",
+          "audio": "static/audio/en/service2.mp3"
+        },
+        {
+          "icon": "chain",
+          "title": "Blockchain (Web3)",
+          "text": "We create secure blockchain solutions, smart contracts and digital wallets, so your records stay safe, open and trusted.",
+          "audio": "static/audio/en/service3.mp3"
+        },
+        {
+          "icon": "agile",
+          "title": "Enterprise Agile Development",
+          "text": "Our agile teams deliver software in small, quick steps, so you see progress every week and can change direction anytime.",
+          "audio": "static/audio/en/service4.mp3"
+        },
+        {
+          "icon": "shield",
+          "title": "Cyber Security",
+          "text": "We protect your data, systems and customers from hackers with security checks, monitoring and fast response.",
+          "audio": "static/audio/en/service5.mp3"
+        },
+        {
+          "icon": "chart",
+          "title": "Enterprise Technology & Performance",
+          "text": "We modernise your technology and tune your systems so everything runs faster, smoother and at lower cost. Thank you for listening!",
+          "audio": "static/audio/en/service6.mp3"
+        }
       ],
       "faq": [
-        { "id": "price", "icon": "coin", "question": "Price?", "keywords": ["price", "cost", "how much", "rate"], "text": "Please ask your MiTRAA helper for today's price.", "audio": null },
-        { "id": "help",  "icon": "phone", "question": "Help?",  "keywords": ["help", "call", "contact", "support"], "text": "You can call the MiTRAA helpline any time for help.", "audio": null }
+        {
+          "id": "price",
+          "icon": "coin",
+          "question": "Price?",
+          "keywords": [
+            "price",
+            "cost",
+            "how much",
+            "rate"
+          ],
+          "text": "Please ask your MiTRAA helper for today's price.",
+          "audio": null
+        },
+        {
+          "id": "help",
+          "icon": "phone",
+          "question": "Help?",
+          "keywords": [
+            "help",
+            "call",
+            "contact",
+            "support"
+          ],
+          "text": "You can call the MiTRAA helpline any time for help.",
+          "audio": null
+        }
       ],
-      "fallback": { "text": "Sorry, I did not understand. Tap a picture below to ask.", "audio": null },
-      "ui": { "listenAgain": "Listen again", "next": "Next", "back": "Back", "ask": "Ask", "home": "Home", "listening": "Listening…", "change": "Language" }
+      "fallback": {
+        "text": "Sorry, I did not understand. Tap a picture below to ask.",
+        "audio": null
+      },
+      "ui": {
+        "listenAgain": "Listen again",
+        "next": "Next",
+        "back": "Back",
+        "ask": "Ask",
+        "home": "Home",
+        "listening": "Listening…",
+        "change": "Language"
+      }
     },
-
     "hi": {
       "name": "हिन्दी",
       "symbol": "अ",
       "speechLang": "hi-IN",
-      "confirm":  { "text": "बहुत बढ़िया! आपने हिन्दी चुनी है।", "audio": "static/audio/hi/confirm.mp3" },
-      "product":  { "label": "उत्पाद", "text": "हमारे उत्पाद के बारे में जानने के लिए बड़ा बटन दबाएँ।", "audio": "static/audio/hi/product.mp3" },
+      "confirm": {
+        "text": "बहुत बढ़िया! आपने हिन्दी चुनी है।",
+        "audio": "static/audio/hi/confirm.mp3"
+      },
+      "product": {
+        "label": "हमारी सेवाएँ",
+        "text": "बड़ा बटन दबाएँ, मैं आपको हमारी छह सेवाएँ दिखाऊँगा।",
+        "audio": "static/audio/hi/services_intro.mp3"
+      },
       "steps": [
-        { "icon": "box",  "title": "यह क्या है?",        "text": "यह MiTRAA का उत्पाद है, जो आपके रोज़ के काम को आसान बनाता है।", "audio": "static/audio/hi/step1.mp3" },
-        { "icon": "hand", "title": "कैसे इस्तेमाल करें", "text": "बस बटन दबाएँ और पेंगुइन की बात सुनें।",                          "audio": "static/audio/hi/step2.mp3" },
-        { "icon": "star", "title": "फ़ायदे",             "text": "समय बचाएँ, पैसे बचाएँ और आसानी से सीखें।",                      "audio": "static/audio/hi/step3.mp3" }
+        {
+          "icon": "ai",
+          "title": "जनरेटिव AI समाधान",
+          "text": "हम स्मार्ट AI सहायक, चैटबॉट और कंटेंट टूल बनाते हैं, जो आपके व्यापार को समझते हैं और रोज़ घंटों का काम बचाते हैं।",
+          "audio": "static/audio/hi/service1.mp3"
+        },
+        {
+          "icon": "web",
+          "title": "वेब और मोबाइल ऐप",
+          "text": "हम तेज़ और सुंदर वेबसाइट और एंड्रॉइड व आईफ़ोन ऐप बनाते हैं, जिन्हें आपके ग्राहक पसंद करेंगे।",
+          "audio": "static/audio/hi/service2.mp3"
+        },
+        {
+          "icon": "chain",
+          "title": "ब्लॉकचेन (Web3)",
+          "text": "हम सुरक्षित ब्लॉकचेन समाधान, स्मार्ट कॉन्ट्रैक्ट और डिजिटल वॉलेट बनाते हैं, ताकि आपका रिकॉर्ड सुरक्षित और भरोसेमंद रहे।",
+          "audio": "static/audio/hi/service3.mp3"
+        },
+        {
+          "icon": "agile",
+          "title": "एंटरप्राइज़ एजाइल डेवलपमेंट",
+          "text": "हमारी एजाइल टीमें छोटे और तेज़ कदमों में सॉफ़्टवेयर देती हैं, ताकि आप हर हफ़्ते प्रगति देख सकें।",
+          "audio": "static/audio/hi/service4.mp3"
+        },
+        {
+          "icon": "shield",
+          "title": "साइबर सुरक्षा",
+          "text": "हम जाँच, निगरानी और तुरंत कार्रवाई से आपके डेटा, सिस्टम और ग्राहकों को हैकरों से बचाते हैं।",
+          "audio": "static/audio/hi/service5.mp3"
+        },
+        {
+          "icon": "chart",
+          "title": "एंटरप्राइज़ टेक्नोलॉजी और परफ़ॉर्मेंस",
+          "text": "हम आपकी टेक्नोलॉजी को आधुनिक बनाते हैं, ताकि सब कुछ तेज़, आसान और कम खर्च में चले। सुनने के लिए धन्यवाद!",
+          "audio": "static/audio/hi/service6.mp3"
+        }
       ],
       "faq": [
-        { "id": "price", "icon": "coin",  "question": "कीमत?", "keywords": ["कीमत", "दाम", "पैसे", "कितना", "price"], "text": "आज की कीमत के लिए अपने MiTRAA सहायक से पूछें।", "audio": null },
-        { "id": "help",  "icon": "phone", "question": "मदद?",  "keywords": ["मदद", "सहायता", "फ़ोन", "फोन", "help"], "text": "मदद के लिए आप कभी भी MiTRAA हेल्पलाइन पर फ़ोन कर सकते हैं।", "audio": null }
+        {
+          "id": "price",
+          "icon": "coin",
+          "question": "कीमत?",
+          "keywords": [
+            "कीमत",
+            "दाम",
+            "पैसे",
+            "कितना",
+            "price"
+          ],
+          "text": "आज की कीमत के लिए अपने MiTRAA सहायक से पूछें।",
+          "audio": null
+        },
+        {
+          "id": "help",
+          "icon": "phone",
+          "question": "मदद?",
+          "keywords": [
+            "मदद",
+            "सहायता",
+            "फ़ोन",
+            "फोन",
+            "help"
+          ],
+          "text": "मदद के लिए आप कभी भी MiTRAA हेल्पलाइन पर फ़ोन कर सकते हैं।",
+          "audio": null
+        }
       ],
-      "fallback": { "text": "माफ़ कीजिए, मैं समझ नहीं पाया। नीचे कोई तस्वीर दबाएँ।", "audio": null },
-      "ui": { "listenAgain": "फिर से सुनें", "next": "आगे", "back": "पीछे", "ask": "पूछें", "home": "होम", "listening": "सुन रहा हूँ…", "change": "भाषा" }
+      "fallback": {
+        "text": "माफ़ कीजिए, मैं समझ नहीं पाया। नीचे कोई तस्वीर दबाएँ।",
+        "audio": null
+      },
+      "ui": {
+        "listenAgain": "फिर से सुनें",
+        "next": "आगे",
+        "back": "पीछे",
+        "ask": "पूछें",
+        "home": "होम",
+        "listening": "सुन रहा हूँ…",
+        "change": "भाषा"
+      }
     },
-
     "or": {
       "name": "ଓଡ଼ିଆ",
       "symbol": "ଅ",
       "speechLang": "or-IN",
-      "confirm":  { "text": "ବହୁତ ଭଲ! ଆପଣ ଓଡ଼ିଆ ବାଛିଛନ୍ତି।", "audio": "static/audio/or/confirm.mp3" },
-      "product":  { "label": "ଉତ୍ପାଦ", "text": "ଆମ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବା ପାଇଁ ବଡ଼ ବଟନ୍ ଦବାନ୍ତୁ।", "audio": "static/audio/or/product.mp3" },
+      "confirm": {
+        "text": "ବହୁତ ଭଲ! ଆପଣ ଓଡ଼ିଆ ବାଛିଛନ୍ତି।",
+        "audio": "static/audio/or/confirm.mp3"
+      },
+      "product": {
+        "label": "ଆମ ସେବା",
+        "text": "ବଡ଼ ବଟନ୍ ଦବାନ୍ତୁ, ମୁଁ ଆପଣଙ୍କୁ ଆମର ଛଅଟି ସେବା ଦେଖାଇବି।",
+        "audio": "static/audio/or/services_intro.mp3"
+      },
       "steps": [
-        { "icon": "box",  "title": "ଏହା କ'ଣ?",         "text": "ଏହା MiTRAA ର ଉତ୍ପାଦ, ଯାହା ଆପଣଙ୍କ ଦୈନନ୍ଦିନ କାମକୁ ସହଜ କରେ।", "audio": "static/audio/or/step1.mp3" },
-        { "icon": "hand", "title": "କିପରି ବ୍ୟବହାର କରିବେ", "text": "କେବଳ ବଟନ୍ ଦବାନ୍ତୁ ଏବଂ ପେଙ୍ଗୁଇନ୍‌ର କଥା ଶୁଣନ୍ତୁ।",              "audio": "static/audio/or/step2.mp3" },
-        { "icon": "star", "title": "ଲାଭ",              "text": "ସମୟ ବଞ୍ଚାନ୍ତୁ, ଟଙ୍କା ବଞ୍ଚାନ୍ତୁ ଏବଂ ସହଜରେ ଶିଖନ୍ତୁ।",          "audio": "static/audio/or/step3.mp3" }
+        {
+          "icon": "ai",
+          "title": "ଜେନେରେଟିଭ୍ AI ସମାଧାନ",
+          "text": "ଆମେ ସ୍ମାର୍ଟ AI ସହାୟକ, ଚାଟବଟ୍ ଏବଂ କଣ୍ଟେଣ୍ଟ ଟୁଲ୍ ତିଆରି କରୁ, ଯାହା ଆପଣଙ୍କ ବ୍ୟବସାୟକୁ ବୁଝେ ଏବଂ ପ୍ରତିଦିନ ଘଣ୍ଟା ଘଣ୍ଟା କାମ ବଞ୍ଚାଏ।",
+          "audio": "static/audio/or/service1.mp3"
+        },
+        {
+          "icon": "web",
+          "title": "ୱେବ୍ ଓ ମୋବାଇଲ୍ ଆପ୍",
+          "text": "ଆମେ ଦ୍ରୁତ ଓ ସୁନ୍ଦର ୱେବସାଇଟ୍ ଏବଂ ଆଣ୍ଡ୍ରଏଡ୍ ଓ ଆଇଫୋନ୍ ଆପ୍ ତିଆରି କରୁ, ଯାହା ଆପଣଙ୍କ ଗ୍ରାହକ ପସନ୍ଦ କରିବେ।",
+          "audio": "static/audio/or/service2.mp3"
+        },
+        {
+          "icon": "chain",
+          "title": "ବ୍ଲକଚେନ୍ (Web3)",
+          "text": "ଆମେ ସୁରକ୍ଷିତ ବ୍ଲକଚେନ୍ ସମାଧାନ, ସ୍ମାର୍ଟ କଣ୍ଟ୍ରାକ୍ଟ ଏବଂ ଡିଜିଟାଲ୍ ୱାଲେଟ୍ ତିଆରି କରୁ, ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ରେକର୍ଡ ସୁରକ୍ଷିତ ଓ ବିଶ୍ୱସନୀୟ ରହେ।",
+          "audio": "static/audio/or/service3.mp3"
+        },
+        {
+          "icon": "agile",
+          "title": "ଏଣ୍ଟରପ୍ରାଇଜ୍ ଏଜାଇଲ୍ ଡେଭଲପମେଣ୍ଟ",
+          "text": "ଆମ ଏଜାଇଲ୍ ଟିମ୍ ଛୋଟ ଓ ଶୀଘ୍ର ପଦକ୍ଷେପରେ ସଫ୍ଟୱେର୍ ଦିଏ, ଯାହାଦ୍ୱାରା ଆପଣ ପ୍ରତି ସପ୍ତାହରେ ଅଗ୍ରଗତି ଦେଖିପାରିବେ।",
+          "audio": "static/audio/or/service4.mp3"
+        },
+        {
+          "icon": "shield",
+          "title": "ସାଇବର ସୁରକ୍ଷା",
+          "text": "ଆମେ ଯାଞ୍ଚ, ନିରୀକ୍ଷଣ ଏବଂ ଶୀଘ୍ର ପଦକ୍ଷେପ ଦ୍ୱାରା ଆପଣଙ୍କ ଡାଟା, ସିଷ୍ଟମ୍ ଓ ଗ୍ରାହକଙ୍କୁ ହ୍ୟାକରଙ୍କ ଠାରୁ ରକ୍ଷା କରୁ।",
+          "audio": "static/audio/or/service5.mp3"
+        },
+        {
+          "icon": "chart",
+          "title": "ଏଣ୍ଟରପ୍ରାଇଜ୍ ଟେକ୍ନୋଲୋଜି ଓ ପରଫର୍ମାନ୍ସ",
+          "text": "ଆମେ ଆପଣଙ୍କ ଟେକ୍ନୋଲୋଜିକୁ ଆଧୁନିକ କରୁ, ଯାହାଦ୍ୱାରା ସବୁକିଛି ଦ୍ରୁତ, ସହଜ ଓ କମ୍ ଖର୍ଚ୍ଚରେ ଚାଲେ। ଶୁଣିଥିବାରୁ ଧନ୍ୟବାଦ!",
+          "audio": "static/audio/or/service6.mp3"
+        }
       ],
       "faq": [
-        { "id": "price", "icon": "coin",  "question": "ଦାମ?",     "keywords": ["ଦାମ", "ଦର", "ଟଙ୍କା", "କେତେ", "price"], "text": "ଆଜିର ଦାମ ପାଇଁ ଆପଣଙ୍କ MiTRAA ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।", "audio": null },
-        { "id": "help",  "icon": "phone", "question": "ସାହାଯ୍ୟ?", "keywords": ["ସାହାଯ୍ୟ", "ଫୋନ୍", "ଫୋନ", "help"], "text": "ସାହାଯ୍ୟ ପାଇଁ ଯେକୌଣସି ସମୟରେ MiTRAA ହେଲ୍ପଲାଇନକୁ ଫୋନ୍ କରନ୍ତୁ।", "audio": null }
+        {
+          "id": "price",
+          "icon": "coin",
+          "question": "ଦାମ?",
+          "keywords": [
+            "ଦାମ",
+            "ଦର",
+            "ଟଙ୍କା",
+            "କେତେ",
+            "price"
+          ],
+          "text": "ଆଜିର ଦାମ ପାଇଁ ଆପଣଙ୍କ MiTRAA ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।",
+          "audio": null
+        },
+        {
+          "id": "help",
+          "icon": "phone",
+          "question": "ସାହାଯ୍ୟ?",
+          "keywords": [
+            "ସାହାଯ୍ୟ",
+            "ଫୋନ୍",
+            "ଫୋନ",
+            "help"
+          ],
+          "text": "ସାହାଯ୍ୟ ପାଇଁ ଯେକୌଣସି ସମୟରେ MiTRAA ହେଲ୍ପଲାଇନକୁ ଫୋନ୍ କରନ୍ତୁ।",
+          "audio": null
+        }
       ],
-      "fallback": { "text": "କ୍ଷମା କରିବେ, ମୁଁ ବୁଝିପାରିଲି ନାହିଁ। ତଳେ ଏକ ଛବି ଦବାନ୍ତୁ।", "audio": null },
-      "ui": { "listenAgain": "ପୁଣି ଶୁଣନ୍ତୁ", "next": "ଆଗକୁ", "back": "ପଛକୁ", "ask": "ପଚାରନ୍ତୁ", "home": "ହୋମ୍", "listening": "ଶୁଣୁଛି…", "change": "ଭାଷା" }
+      "fallback": {
+        "text": "କ୍ଷମା କରିବେ, ମୁଁ ବୁଝିପାରିଲି ନାହିଁ। ତଳେ ଏକ ଛବି ଦବାନ୍ତୁ।",
+        "audio": null
+      },
+      "ui": {
+        "listenAgain": "ପୁଣି ଶୁଣନ୍ତୁ",
+        "next": "ଆଗକୁ",
+        "back": "ପଛକୁ",
+        "ask": "ପଚାରନ୍ତୁ",
+        "home": "ହୋମ୍",
+        "listening": "ଶୁଣୁଛି…",
+        "change": "ଭାଷା"
+      }
     },
-
     "te": {
       "name": "తెలుగు",
       "symbol": "అ",
       "speechLang": "te-IN",
-      "confirm":  { "text": "చాలా బాగుంది! మీరు తెలుగు ఎంచుకున్నారు.", "audio": null },
-      "product":  { "label": "ఉత్పత్తి", "text": "మా ఉత్పత్తి గురించి తెలుసుకోవడానికి పెద్ద బటన్ నొక్కండి.", "audio": null },
+      "confirm": {
+        "text": "చాలా బాగుంది! మీరు తెలుగు ఎంచుకున్నారు.",
+        "audio": null
+      },
+      "product": {
+        "label": "మా సేవలు",
+        "text": "పెద్ద బటన్ నొక్కండి, నేను మా ఆరు సేవలను చూపిస్తాను.",
+        "audio": "static/audio/te/services_intro.mp3"
+      },
       "steps": [
-        { "icon": "box",  "title": "ఇది ఏమిటి?",     "text": "ఇది MiTRAA ఉత్పత్తి. ఇది మీ రోజువారీ పనిని సులభం చేస్తుంది.", "audio": null },
-        { "icon": "hand", "title": "ఎలా ఉపయోగించాలి", "text": "బటన్ నొక్కి, పెంగ్విన్ చెప్పేది వినండి.",                    "audio": null },
-        { "icon": "star", "title": "లాభాలు",         "text": "సమయం ఆదా, డబ్బు ఆదా, సులభంగా నేర్చుకోండి.",                 "audio": null }
+        {
+          "icon": "ai",
+          "title": "జనరేటివ్ AI పరిష్కారాలు",
+          "text": "మీ వ్యాపారాన్ని అర్థం చేసుకుని, రోజూ గంటల పనిని ఆదా చేసే స్మార్ట్ AI సహాయకులు, చాట్‌బాట్‌లు మరియు కంటెంట్ టూల్స్ మేము తయారు చేస్తాము.",
+          "audio": "static/audio/te/service1.mp3"
+        },
+        {
+          "icon": "web",
+          "title": "వెబ్ & మొబైల్ యాప్స్",
+          "text": "మీ కస్టమర్లు ఇష్టపడే వేగవంతమైన, అందమైన వెబ్‌సైట్‌లు మరియు ఆండ్రాయిడ్, ఐఫోన్ యాప్‌లు మేము తయారు చేస్తాము.",
+          "audio": "static/audio/te/service2.mp3"
+        },
+        {
+          "icon": "chain",
+          "title": "బ్లాక్‌చెయిన్ (Web3)",
+          "text": "మీ రికార్డులు సురక్షితంగా, నమ్మకంగా ఉండేలా సురక్షిత బ్లాక్‌చెయిన్ పరిష్కారాలు, స్మార్ట్ కాంట్రాక్ట్‌లు, డిజిటల్ వాలెట్‌లు మేము తయారు చేస్తాము.",
+          "audio": "static/audio/te/service3.mp3"
+        },
+        {
+          "icon": "agile",
+          "title": "ఎంటర్‌ప్రైజ్ ఎజైల్ డెవలప్‌మెంట్",
+          "text": "మా ఎజైల్ టీమ్‌లు చిన్న, వేగవంతమైన దశల్లో సాఫ్ట్‌వేర్ అందిస్తాయి, కాబట్టి మీరు ప్రతి వారం పురోగతి చూడవచ్చు.",
+          "audio": "static/audio/te/service4.mp3"
+        },
+        {
+          "icon": "shield",
+          "title": "సైబర్ భద్రత",
+          "text": "తనిఖీలు, పర్యవేక్షణ మరియు వేగవంతమైన స్పందనతో మీ డేటా, సిస్టమ్‌లు, కస్టమర్లను హ్యాకర్ల నుండి మేము రక్షిస్తాము.",
+          "audio": "static/audio/te/service5.mp3"
+        },
+        {
+          "icon": "chart",
+          "title": "ఎంటర్‌ప్రైజ్ టెక్నాలజీ & పనితీరు",
+          "text": "మీ టెక్నాలజీని ఆధునీకరించి, అంతా వేగంగా, సులభంగా, తక్కువ ఖర్చుతో నడిచేలా చేస్తాము. విన్నందుకు ధన్యవాదాలు!",
+          "audio": "static/audio/te/service6.mp3"
+        }
       ],
       "faq": [
-        { "id": "price", "icon": "coin",  "question": "ధర?",   "keywords": ["ధర", "ఎంత", "డబ్బు", "price"], "text": "ఈ రోజు ధర కోసం మీ MiTRAA సహాయకుడిని అడగండి.", "audio": null },
-        { "id": "help",  "icon": "phone", "question": "సహాయం?", "keywords": ["సహాయం", "ఫోన్", "help"], "text": "సహాయం కోసం ఎప్పుడైనా MiTRAA హెల్ప్‌లైన్‌కు ఫోన్ చేయండి.", "audio": null }
+        {
+          "id": "price",
+          "icon": "coin",
+          "question": "ధర?",
+          "keywords": [
+            "ధర",
+            "ఎంత",
+            "డబ్బు",
+            "price"
+          ],
+          "text": "ఈ రోజు ధర కోసం మీ MiTRAA సహాయకుడిని అడగండి.",
+          "audio": null
+        },
+        {
+          "id": "help",
+          "icon": "phone",
+          "question": "సహాయం?",
+          "keywords": [
+            "సహాయం",
+            "ఫోన్",
+            "help"
+          ],
+          "text": "సహాయం కోసం ఎప్పుడైనా MiTRAA హెల్ప్‌లైన్‌కు ఫోన్ చేయండి.",
+          "audio": null
+        }
       ],
-      "fallback": { "text": "క్షమించండి, నాకు అర్థం కాలేదు. కింద ఒక బొమ్మను నొక్కండి.", "audio": null },
-      "ui": { "listenAgain": "మళ్ళీ వినండి", "next": "తర్వాత", "back": "వెనుకకు", "ask": "అడగండి", "home": "హోమ్", "listening": "వింటున్నాను…", "change": "భాష" }
+      "fallback": {
+        "text": "క్షమించండి, నాకు అర్థం కాలేదు. కింద ఒక బొమ్మను నొక్కండి.",
+        "audio": null
+      },
+      "ui": {
+        "listenAgain": "మళ్ళీ వినండి",
+        "next": "తర్వాత",
+        "back": "వెనుకకు",
+        "ask": "అడగండి",
+        "home": "హోమ్",
+        "listening": "వింటున్నాను…",
+        "change": "భాష"
+      }
     }
   }
 }
