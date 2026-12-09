@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3F37C9">
+  <title>MiTRAA</title>
+  <link rel="icon" href="static/assets/mitraa-mark.png">
+  <!-- Indian-script fonts (used if online; phones fall back to their own fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Noto+Sans+Oriya:wght@600;800&family=Noto+Sans+Telugu:wght@600;800&display=swap">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="screen-intro">
+
+  <!-- Top bar: logo + QR -->
+  <header class="topbar">
+    <div class="brand">
+      <img id="logo" src="static/assets/mitraa-logo.png" alt="MiTRAA"
+           onerror="this.hidden=true; document.getElementById('wordmark').hidden=false;">
+      <span id="wordmark" class="wordmark" hidden>MiTRAA</span>
+    </div>
+    <button id="qr-btn" class="icon-btn" aria-label="Scan QR to open on mobile" title="Scan QR to open on mobile">
+      <svg viewBox="0 0 24 24"><use href="#i-qr"/></svg>
+    </button>
+  </header>
+
+  <main id="app">
+    <!-- 3D penguin -->
+    <section id="stage" aria-label="MiTRAA penguin">
+      <div id="mascot"></div>
+
+      <!-- "Hi" speech bubble from the beak -->
+      <div id="speech" class="speech" aria-live="polite"><span id="speech-text"></span></div>
+
+      <!-- 4 language bubbles -->
+      <div id="lang-bubbles" class="lang-bubbles" role="group" aria-label="Choose language"></div>
+    </section>
+
+    <!-- Product screen -->
+    <section id="product-screen" class="panel" hidden>
+      <button id="product-btn" class="product-btn">
+        <span class="product-icon"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></span>
+        <span id="product-label" class="product-label">Product</span>
+        <span class="product-sound"><svg viewBox="0 0 24 24"><use href="#i-speaker"/></svg></span>
+      </button>
+      <button id="change-lang" class="chip"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span></span></button>
+    </section>
+
+    <!-- Product walkthrough -->
+    <section id="walk-screen" class="panel" hidden>
+      <div class="card">
+        <div id="step-icon" class="step-icon"></div>
+        <h2 id="step-title"></h2>
+        <p id="step-text"></p>
+        <div id="dots" class="dots"></div>
+      </div>
+
+      <div class="controls">
+        <button id="prev-btn" class="round-btn" aria-label="Back"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+        <button id="listen-btn" class="round-btn big" aria-label="Listen again"><svg viewBox="0 0 24 24"><use href="#i-speaker"/></svg></button>
+        <button id="mic-btn" class="round-btn big" aria-label="Ask"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg></button>
+        <button id="next-btn" class="round-btn" aria-label="Next"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+      </div>
+      <div id="faq" class="faq"></div>
+      <button id="home-btn" class="chip"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg><span></span></button>
+    </section>
+  </main>
+
+  <!-- QR modal -->
+  <div id="qr-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <button id="qr-close" class="icon-btn close" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      <h3 id="qr-title">Scan QR to open on mobile</h3>
+      <img id="qr-img" alt="QR code to open MiTRAA on your phone">
+      <p id="qr-url" class="qr-url"></p>
+      <p class="hint">Phone and computer must be on the same Wi-Fi.</p>
+    </div>
+  </div>
+
+  <!-- One-colour icon set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 0v0M3 6.5l9 4.5 9-4.5M12 11v11M7.5 4.3l9 4.5"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11m0-1V3.5a1.5 1.5 0 0 1 3 0V11m0-.5V5.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-.6a7 7 0 0 1-5.6-2.8L2.6 15.4a1.6 1.6 0 0 1 2.4-2.1L9 16V6.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8L12 2.5Z"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 7.5h7M8.5 11h7M12.5 7.5c2.5 0 2.5 7-1.5 7H9l5.5 4"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h3.5l1.7 4.5-2.3 1.4a11 11 0 0 0 7.2 7.2l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></g></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></g></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 4 7 12l8 8"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m9 4 8 8-8 8"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11 12 3l9 8M5.5 9v11.5h13V9M10 20.5v-6h4v6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></g></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></g></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <script type="module" src="static/js/app.js"></script>
+</body>
+</html>
