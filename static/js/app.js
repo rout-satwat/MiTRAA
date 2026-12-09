@@ -160,7 +160,38 @@ if ('speechSynthesis' in window) speechSynthesis.getVoices(); // warm up voice l
 /* ------------------------------------------------------------------ */
 /* Screens                                                            */
 /* ------------------------------------------------------------------ */
+/* Back / forward: the phone's back button and the arrows step through screens */
+const Nav = { idx: 0, max: 0, restoring: false, cur: null };
+function navUpdate() {
+  $('nav-back').disabled = Nav.idx <= 0;
+  $('nav-fwd').disabled = Nav.idx >= Nav.max;
+}
+function navRecord(screen) {
+  const st = { screen, lang, idx: Nav.idx };
+  if (Nav.cur === null) { history.replaceState(st, ''); }
+  else if (!Nav.restoring && Nav.cur !== screen) {
+    Nav.idx++; Nav.max = Nav.idx; st.idx = Nav.idx;
+    history.pushState(st, '');
+  }
+  Nav.cur = screen;
+  navUpdate();
+}
+function navRestore(st) {
+  st = st || { screen: 'intro', idx: 0 };
+  Nav.restoring = true;
+  Nav.idx = st.idx || 0;
+  Voice.stop(); walkToken++; hush();
+  if (st.screen === 'intro' || !st.lang) { lang = null; intro(); }
+  else {
+    lang = st.lang; L = DATA.languages[lang]; document.documentElement.lang = lang;
+    if (st.screen === 'walk') openWalk(); else openProduct();
+  }
+  Nav.restoring = false;
+  navUpdate();
+}
+
 function show(screen) {
+  navRecord(screen);
   document.body.className = `screen-${screen}`;
   $('product-screen').hidden = screen !== 'product';
   $('walk-screen').hidden = screen !== 'walk';
@@ -217,6 +248,7 @@ async function chooseLanguage(code, btn) {
   AudioCache.warm(L);
   await Voice.play(L.confirm, 'happy');
   await sleep(150);
+  if (lang !== code) return;          // user went back meanwhile
   openProduct();
 }
 
@@ -351,6 +383,9 @@ async function boot() {
     if (step < L.steps.length - 1) { step++; mascot.setState('happy'); setTimeout(() => renderStep(true), 150); }
   });
   $('mic-btn').addEventListener('click', listen);
+  $('nav-back').addEventListener('click', () => history.back());
+  $('nav-fwd').addEventListener('click', () => history.forward());
+  window.addEventListener('popstate', (e) => navRestore(e.state));
   $('qr-btn').addEventListener('click', openQR);
   $('qr-close').addEventListener('click', () => ($('qr-modal').hidden = true));
   $('qr-modal').addEventListener('click', (e) => { if (e.target.id === 'qr-modal') $('qr-modal').hidden = true; });

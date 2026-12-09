@@ -21,9 +21,17 @@
            onerror="this.hidden=true; document.getElementById('wordmark').hidden=false;">
       <span id="wordmark" class="wordmark" hidden>MiTRAA</span>
     </div>
-    <button id="qr-btn" class="icon-btn" aria-label="Scan QR to open on mobile" title="Scan QR to open on mobile">
-      <svg viewBox="0 0 24 24"><use href="#i-qr"/></svg>
-    </button>
+    <div class="top-actions">
+      <button id="nav-back" class="icon-btn" aria-label="Back" title="Back" disabled>
+        <svg viewBox="0 0 24 24"><use href="#i-left"/></svg>
+      </button>
+      <button id="nav-fwd" class="icon-btn" aria-label="Forward" title="Forward" disabled>
+        <svg viewBox="0 0 24 24"><use href="#i-right"/></svg>
+      </button>
+      <button id="qr-btn" class="icon-btn" aria-label="Scan QR to open on mobile" title="Scan QR to open on mobile">
+        <svg viewBox="0 0 24 24"><use href="#i-qr"/></svg>
+      </button>
+    </div>
   </header>
 
   <main id="app">
