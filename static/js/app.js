@@ -70,6 +70,33 @@ function hush() { $('speech').classList.remove('show'); }
 /* ------------------------------------------------------------------ */
 /* Voice: your recording if present, else the phone's built-in voice  */
 /* ------------------------------------------------------------------ */
+/* Download a language's clips in the background so taps play instantly */
+const AudioCache = {
+  blobs: {}, busy: {},
+  url(src) { return this.blobs[src] || src; },
+  async get(src) {
+    if (!src || this.blobs[src] || this.busy[src]) return;
+    this.busy[src] = true;
+    try {
+      const r = await fetch(src);
+      if (r.ok) this.blobs[src] = URL.createObjectURL(await r.blob());
+    } catch (_) { /* offline / missing: falls back to normal streaming */ }
+    delete this.busy[src];
+  },
+  async warm(Lx) {            // order = order the clips are heard
+    const list = [Lx.confirm, Lx.product, ...Lx.steps, ...Lx.faq, Lx.fallback].map((x) => x && x.audio);
+    for (const src of list) await this.get(src);
+  },
+};
+
+/* Load the Hindi / Odia / Telugu lettering early, while the penguin says hi */
+function warmFonts() {
+  if (!document.fonts || !document.fonts.load) return;
+  const samples = { 'Noto Sans Devanagari': 'अआकखगहिन्दीसेवाएँ', 'Noto Sans Oriya': 'ଅଆକଖଗଓଡ଼ିଆସେବା', 'Noto Sans Telugu': 'అఆకఖగతెలుగుసేవలు' };
+  for (const [fam, txt] of Object.entries(samples))
+    for (const w of [600, 800]) document.fonts.load(`${w} 24px "${fam}"`, txt).catch(() => {});
+}
+
 const Voice = {
   audio: null,
   token: 0,
@@ -97,7 +124,7 @@ const Voice = {
 
   _file(src, my) {
     return new Promise((resolve, reject) => {
-      const a = new Audio(src);
+      const a = new Audio(AudioCache.url(src));
       this.audio = a;
       a.onended = resolve;
       a.onerror = reject;
@@ -184,10 +211,12 @@ async function chooseLanguage(code, btn) {
 
   mascot.setState('happy');
   say(L.symbol);
-  await sleep(700);
+  AudioCache.get(L.confirm.audio);
+  await sleep(350);
   hush();
+  AudioCache.warm(L);
   await Voice.play(L.confirm, 'happy');
-  await sleep(300);
+  await sleep(150);
   openProduct();
 }
 
@@ -239,10 +268,10 @@ async function autoPlayFrom(i) {
   await Voice.play(L.steps[i], 'idle');
   if (my !== walkToken || step !== i || document.body.classList.contains('screen-walk') === false) return;
   if (i < L.steps.length - 1) {
-    await sleep(700);
+    await sleep(400);
     if (my !== walkToken || step !== i) return;
     step++; mascot.setState('happy');
-    setTimeout(() => { if (my === walkToken) renderStep(true); }, 450);
+    setTimeout(() => { if (my === walkToken) renderStep(true); }, 250);
   } else {
     mascot.setState('waving');                       // finished: wave goodbye
     setTimeout(() => mascot.state === 'waving' && mascot.setState('idle'), 2500);
@@ -251,7 +280,7 @@ async function autoPlayFrom(i) {
 
 async function answer(q) {
   mascot.setState('thinking');
-  await sleep(700);
+  await sleep(300);
   await Voice.play(q, 'idle');
 }
 
@@ -310,15 +339,16 @@ async function openQR() {
 async function boot() {
   const [data] = await Promise.all([fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()), initMascot()]);
   DATA = data;
+  warmFonts();
   trackSpeech();
 
-  $('product-btn').addEventListener('click', () => { mascot.setState('happy'); setTimeout(openWalk, 350); });
+  $('product-btn').addEventListener('click', () => { mascot.setState('happy'); setTimeout(openWalk, 150); });
   $('change-lang').addEventListener('click', () => { lang = null; intro(); });
   $('home-btn').addEventListener('click', () => { walkToken++; openProduct(); });
   $('listen-btn').addEventListener('click', () => { walkToken++; Voice.play(L.steps[step], 'idle'); });
   $('prev-btn').addEventListener('click', () => { if (step > 0) { step--; renderStep(true); } });
   $('next-btn').addEventListener('click', () => {
-    if (step < L.steps.length - 1) { step++; mascot.setState('happy'); setTimeout(() => renderStep(true), 300); }
+    if (step < L.steps.length - 1) { step++; mascot.setState('happy'); setTimeout(() => renderStep(true), 150); }
   });
   $('mic-btn').addEventListener('click', listen);
   $('qr-btn').addEventListener('click', openQR);
