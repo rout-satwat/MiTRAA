@@ -401,3 +401,65 @@ body.screen-walk .panel { gap: 14px; padding-bottom: max(16px, env(safe-area-ins
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .top-actions .icon-btn:disabled { opacity: .3; pointer-events: none; }
 @media (max-width: 360px) { .top-actions { gap: 4px; } }
+
+/* ---------- UX fixes (Dec 2026) ---------- */
+/* hide back/forward until they can be used */
+.top-actions .icon-btn:disabled { display: none; }
+/* QR pop-up: title clears the close button */
+.modal-card h3 { padding-right: 46px; }
+/* smaller speech bubble once the penguin moves up */
+body.screen-product .speech, body.screen-walk .speech { font-size: 22px; padding: 8px 16px; border-width: 2.5px; }
+/* product screen: preview of what's inside */
+.svc-preview { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: -4px; }
+.svc-preview span {
+  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(255,255,255,.9); color: var(--c-700);
+  border: 2px solid rgba(74,63,194,.14); box-shadow: var(--shadow);
+  animation: rise .5s cubic-bezier(.34,1.4,.64,1) both;
+}
+.svc-preview span:nth-child(2) { animation-delay: .05s } .svc-preview span:nth-child(3) { animation-delay: .1s }
+.svc-preview span:nth-child(4) { animation-delay: .15s } .svc-preview span:nth-child(5) { animation-delay: .2s }
+.svc-preview span:nth-child(6) { animation-delay: .25s }
+.svc-preview svg { width: 24px; height: 24px; }
+/* contact panel on the last card */
+.contact { width: min(94vw, 520px); text-align: center; animation: rise .5s cubic-bezier(.34,1.4,.64,1); }
+.contact h3 { margin: 0 0 2px; color: var(--c-700); font-size: 22px; }
+.contact-line { margin: 0 0 10px; color: var(--c-900); font-size: 15px; opacity: .8; word-break: break-word; }
+.contact-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.contact-btn {
+  display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 22px;
+  font: inherit; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer;
+  background: linear-gradient(150deg, #5F54DA 0%, var(--c-700) 100%); color: var(--white);
+  border: 0; box-shadow: 0 8px 18px rgba(74,63,194,.25);
+}
+.contact-btn.alt { background: var(--white); color: var(--c-700); border: 2px solid rgba(74,63,194,.18); box-shadow: var(--shadow); }
+.contact-btn svg { width: 20px; height: 20px; }
+.contact-btn:active { transform: scale(.95); }
+/* shorter phones: everything fits without scrolling */
+@media (max-height: 800px) {
+  body.screen-walk #stage { flex-basis: 21dvh; min-height: 130px; }
+  body.screen-walk .panel { gap: 10px; }
+  .card { padding: 14px 16px 10px; }
+  .step-icon { width: 68px; height: 68px; margin-top: -46px; }
+  .step-icon svg { width: 30px; height: 30px; }
+  .card h2 { font-size: clamp(21px, 5.6vw, 28px); }
+  .card p { font-size: clamp(16px, 4.3vw, 20px); margin-bottom: 10px; }
+  .round-btn { width: 52px; height: 52px; }
+  .round-btn.big { width: 68px; height: 68px; }
+  .faq button { padding: 8px 14px; font-size: 17px; min-width: 100px; }
+}
+@media (max-height: 680px) {
+  body.screen-walk #stage { flex-basis: 16dvh; min-height: 100px; }
+  .card p { font-size: 15.5px; line-height: 1.35; }
+}
+body.screen-walk .panel { overflow-y: auto; }
+
+/* last card: contact fits on one row, penguin steps back a little */
+.contact-btns { flex-wrap: nowrap; gap: 8px; }
+.contact-btn { padding: 10px 14px; font-size: 15px; white-space: nowrap; }
+body.screen-walk.last-step #stage { flex-basis: 19dvh; min-height: 110px; }
+@media (max-width: 360px) { .contact-btn { padding: 9px 10px; font-size: 14px; gap: 5px; } }
+/* short phones: language bubbles stay on screen */
+@media (max-width: 700px) and (max-height: 760px) {
+  .lang-bubble { width: min(38vw, 21dvh, 160px) !important; }
+}

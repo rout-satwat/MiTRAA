@@ -79,8 +79,8 @@
             "how much",
             "rate"
           ],
-          "text": "Please ask your MiTRAA helper for today's price.",
-          "audio": "static/audio/en/faq_price.mp3"
+          "text": "Pricing depends on your project — contact us for a free quote.",
+          "audio": null
         },
         {
           "id": "help",
@@ -92,8 +92,8 @@
             "contact",
             "support"
           ],
-          "text": "You can call the MiTRAA helpline any time for help.",
-          "audio": "static/audio/en/faq_help.mp3"
+          "text": "Call us at xxx or email xxx — we are happy to help.",
+          "audio": null
         }
       ],
       "fallback": {
@@ -107,7 +107,11 @@
         "ask": "Ask",
         "home": "Home",
         "listening": "Listening…",
-        "change": "Language"
+        "change": "Language",
+        "contactTitle": "Let's work together",
+        "call": "Call",
+        "email": "Email",
+        "again": "Watch again"
       }
     },
     "hi": {
@@ -173,8 +177,8 @@
             "कितना",
             "price"
           ],
-          "text": "आज की कीमत के लिए अपने MiTRAA सहायक से पूछें।",
-          "audio": "static/audio/hi/faq_price.mp3"
+          "text": "कीमत आपके प्रोजेक्ट पर निर्भर करती है — मुफ़्त कोटेशन के लिए हमसे संपर्क करें।",
+          "audio": null
         },
         {
           "id": "help",
@@ -187,8 +191,8 @@
             "फोन",
             "help"
           ],
-          "text": "मदद के लिए आप कभी भी MiTRAA हेल्पलाइन पर फ़ोन कर सकते हैं।",
-          "audio": "static/audio/hi/faq_help.mp3"
+          "text": "हमें xxx पर कॉल करें या xxx पर ईमेल करें — हम मदद के लिए तैयार हैं।",
+          "audio": null
         }
       ],
       "fallback": {
@@ -202,7 +206,11 @@
         "ask": "पूछें",
         "home": "होम",
         "listening": "सुन रहा हूँ…",
-        "change": "भाषा"
+        "change": "भाषा",
+        "contactTitle": "आइए साथ काम करें",
+        "call": "कॉल",
+        "email": "ईमेल",
+        "again": "फिर से देखें"
       }
     },
     "or": {
@@ -268,8 +276,8 @@
             "କେତେ",
             "price"
           ],
-          "text": "ଆଜିର ଦାମ ପାଇଁ ଆପଣଙ୍କ MiTRAA ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।",
-          "audio": "static/audio/or/faq_price.mp3"
+          "text": "ମୂଲ୍ୟ ଆପଣଙ୍କ ପ୍ରୋଜେକ୍ଟ ଉପରେ ନିର୍ଭର କରେ — ମାଗଣା କୋଟେସନ୍ ପାଇଁ ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+          "audio": null
         },
         {
           "id": "help",
@@ -281,8 +289,8 @@
             "ଫୋନ",
             "help"
           ],
-          "text": "ସାହାଯ୍ୟ ପାଇଁ ଯେକୌଣସି ସମୟରେ MiTRAA ହେଲ୍ପଲାଇନକୁ ଫୋନ୍ କରନ୍ତୁ।",
-          "audio": "static/audio/or/faq_help.mp3"
+          "text": "ଆମକୁ xxx ରେ କଲ୍ କରନ୍ତୁ କିମ୍ବା xxx ରେ ଇମେଲ୍ କରନ୍ତୁ — ଆମେ ସାହାଯ୍ୟ କରିବାକୁ ପ୍ରସ୍ତୁତ।",
+          "audio": null
         }
       ],
       "fallback": {
@@ -296,7 +304,11 @@
         "ask": "ପଚାରନ୍ତୁ",
         "home": "ହୋମ୍",
         "listening": "ଶୁଣୁଛି…",
-        "change": "ଭାଷା"
+        "change": "ଭାଷା",
+        "contactTitle": "ଆସନ୍ତୁ ଏକାଠି କାମ କରିବା",
+        "call": "କଲ୍",
+        "email": "ଇମେଲ୍",
+        "again": "ପୁଣି ଦେଖନ୍ତୁ"
       }
     },
     "te": {
@@ -361,8 +373,8 @@
             "డబ్బు",
             "price"
           ],
-          "text": "ఈ రోజు ధర కోసం మీ MiTRAA సహాయకుడిని అడగండి.",
-          "audio": "static/audio/te/faq_price.mp3"
+          "text": "ధర మీ ప్రాజెక్ట్‌పై ఆధారపడి ఉంటుంది — ఉచిత కొటేషన్ కోసం మమ్మల్ని సంప్రదించండి.",
+          "audio": null
         },
         {
           "id": "help",
@@ -373,8 +385,8 @@
             "ఫోన్",
             "help"
           ],
-          "text": "సహాయం కోసం ఎప్పుడైనా MiTRAA హెల్ప్‌లైన్‌కు ఫోన్ చేయండి.",
-          "audio": "static/audio/te/faq_help.mp3"
+          "text": "మాకు xxx కు కాల్ చేయండి లేదా xxx కు ఈమెయిల్ చేయండి — సహాయం చేయడానికి మేము సిద్ధంగా ఉన్నాము.",
+          "audio": null
         }
       ],
       "fallback": {
@@ -388,8 +400,17 @@
         "ask": "అడగండి",
         "home": "హోమ్",
         "listening": "వింటున్నాను…",
-        "change": "భాష"
+        "change": "భాష",
+        "contactTitle": "కలిసి పని చేద్దాం",
+        "call": "కాల్",
+        "email": "ఈమెయిల్",
+        "again": "మళ్ళీ చూడండి"
       }
     }
+  },
+  "contact": {
+    "phone": "xxx",
+    "email": "xxx",
+    "website": "xxx"
   }
 }

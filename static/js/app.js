@@ -55,6 +55,11 @@ function trackSpeech() {
       const p = mascot.getMouthScreenPos();
       sp.style.left = `${p.x}px`;
       sp.style.top = `${p.y}px`;
+      const r = sp.getBoundingClientRect();
+      const barBottom = document.querySelector('.topbar').getBoundingClientRect().bottom + 6;
+      const dx = Math.min(0, window.innerWidth - 10 - r.right) + Math.max(0, 10 - r.left);
+      const dy = Math.max(0, barBottom - r.top);
+      if (dx || dy) { sp.style.left = `${p.x + dx}px`; sp.style.top = `${p.y + dy}px`; }
     }
     requestAnimationFrame(tick);
   };
@@ -103,14 +108,22 @@ const Voice = {
 
   stop() {
     this.token++;
+    this.speaking = false; this.setIcon();
     if (this.audio) { this.audio.pause(); this.audio = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
   },
 
   /** item = { text, audio }  -> resolves when finished */
+  speaking: false,
+  setIcon() {
+    const u = document.querySelector('#listen-btn use');
+    if (u) u.setAttribute('href', this.speaking ? '#i-pause' : '#i-speaker');
+  },
+
   async play(item, after = 'idle') {
     this.stop();
     const my = this.token;
+    this.speaking = true; this.setIcon();
     mascot.setState('speaking');
     try {
       if (item.audio) await this._file(item.audio, my);
@@ -119,7 +132,7 @@ const Voice = {
       // file missing / blocked -> try built-in voice
       if (my === this.token) await this._tts(item.text, my).catch(() => {});
     }
-    if (my === this.token) mascot.setState(after);
+    if (my === this.token) { this.speaking = false; this.setIcon(); mascot.setState(after); }
   },
 
   _file(src, my) {
@@ -180,7 +193,7 @@ function navRestore(st) {
   st = st || { screen: 'intro', idx: 0 };
   Nav.restoring = true;
   Nav.idx = st.idx || 0;
-  Voice.stop(); walkToken++; hush();
+  Voice.stop(); walkToken++; stopListening(); hush();
   if (st.screen === 'intro' || !st.lang) { lang = null; intro(); }
   else {
     lang = st.lang; L = DATA.languages[lang]; document.documentElement.lang = lang;
@@ -222,7 +235,7 @@ async function intro() {
     b.lang = code;
     b.style.setProperty('--delay', `${i * 0.15}s`);
     b.setAttribute('aria-label', l.name);
-    b.innerHTML = `<span class="wave">${icon('speaker')}</span><span class="sym">${l.symbol}</span><span class="name">${l.name}</span>`;
+    b.innerHTML = `<span class="sym">${l.symbol}</span><span class="name">${l.name}</span>`;
     b.addEventListener('click', () => chooseLanguage(code, b));
     box.appendChild(b);
   });
@@ -255,6 +268,7 @@ async function chooseLanguage(code, btn) {
 function openProduct() {
   show('product');
   $('product-label').textContent = L.product.label;
+  $('svc-preview').innerHTML = L.steps.map((s) => `<span title="${s.title}">${icon(s.icon)}</span>`).join('');
   $('change-lang').querySelector('span').textContent = L.ui.change;
   mascot.setState('curious');
   Voice.play(L.product, 'curious');
@@ -264,6 +278,15 @@ function openWalk() {
   show('walk');
   step = 0;
   $('home-btn').querySelector('span').textContent = L.ui.home;
+  const C = DATA.contact || {};
+  const val = (v) => (v && String(v).trim()) || 'xxx';
+  $('contact-title').textContent = L.ui.contactTitle || 'Contact us';
+  $('contact-line').textContent = [val(C.phone), val(C.email), val(C.website)].join('  ·  ');
+  $('contact-call').href = `tel:${val(C.phone).replace(/[^+\d]/g, '')}`;
+  $('contact-mail').href = `mailto:${val(C.email)}`;
+  $('contact-call').querySelector('span').textContent = L.ui.call || 'Call';
+  $('contact-mail').querySelector('span').textContent = L.ui.email || 'Email';
+  $('contact-again').querySelector('span').textContent = L.ui.again || 'Watch again';
   $('listen-btn').setAttribute('aria-label', L.ui.listenAgain);
   $('mic-btn').setAttribute('aria-label', L.ui.ask);
   $('prev-btn').setAttribute('aria-label', L.ui.back);
@@ -289,6 +312,12 @@ function renderStep(speak) {
   $('dots').innerHTML = L.steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('');
   $('prev-btn').disabled = step === 0;
   $('next-btn').disabled = step === L.steps.length - 1;
+  const last = step === L.steps.length - 1;
+  $('contact').hidden = !last;
+  $('home-btn').hidden = last;               // top back arrow covers it here
+  document.body.classList.toggle('last-step', last);
+  $('faq').hidden = last;
+  stopListening();
   if (speak) autoPlayFrom(step);
 }
 
@@ -311,6 +340,8 @@ async function autoPlayFrom(i) {
 }
 
 async function answer(q) {
+  stopListening();
+  walkToken++;
   mascot.setState('thinking');
   await sleep(300);
   await Voice.play(q, 'idle');
@@ -321,7 +352,15 @@ async function answer(q) {
 /* ------------------------------------------------------------------ */
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+let currentRec = null;
+function stopListening() {
+  if (currentRec) { try { currentRec.abort(); } catch (_) {} currentRec = null; }
+  if ($('mic-btn').classList.contains('live')) { $('mic-btn').classList.remove('live'); hush(); }
+}
+
 function listen() {
+  if (currentRec) { stopListening(); mascot.setState('idle'); return; }   // tap again = cancel
+  walkToken++;
   Voice.stop();
   const mic = $('mic-btn');
   if (!Recognition || !window.isSecureContext) {
@@ -332,6 +371,7 @@ function listen() {
     return;
   }
   const rec = new Recognition();
+  currentRec = rec;
   rec.lang = L.speechLang;
   rec.interimResults = false;
   rec.maxAlternatives = 3;
@@ -350,6 +390,7 @@ function listen() {
   };
   rec.onerror = () => {};
   rec.onend = () => {
+    if (currentRec === rec) currentRec = null;
     mic.classList.remove('live');
     if (!heard) { hush(); mascot.setState('idle'); }
   };
@@ -377,7 +418,12 @@ async function boot() {
   $('product-btn').addEventListener('click', () => { mascot.setState('happy'); setTimeout(openWalk, 150); });
   $('change-lang').addEventListener('click', () => { lang = null; intro(); });
   $('home-btn').addEventListener('click', () => { walkToken++; openProduct(); });
-  $('listen-btn').addEventListener('click', () => { walkToken++; Voice.play(L.steps[step], 'idle'); });
+  $('listen-btn').addEventListener('click', () => {
+    stopListening();
+    if (Voice.speaking) { walkToken++; Voice.stop(); mascot.setState('idle'); }   // pause
+    else autoPlayFrom(step);                                                        // play / resume
+  });
+  $('contact-again').addEventListener('click', () => { step = 0; mascot.setState('happy'); renderStep(true); });
   $('prev-btn').addEventListener('click', () => { if (step > 0) { step--; renderStep(true); } });
   $('next-btn').addEventListener('click', () => {
     if (step < L.steps.length - 1) { step++; mascot.setState('happy'); setTimeout(() => renderStep(true), 150); }
