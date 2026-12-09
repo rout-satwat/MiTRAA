@@ -80,7 +80,7 @@
             "rate"
           ],
           "text": "Please ask your MiTRAA helper for today's price.",
-          "audio": null
+          "audio": "static/audio/en/faq_price.mp3"
         },
         {
           "id": "help",
@@ -93,12 +93,12 @@
             "support"
           ],
           "text": "You can call the MiTRAA helpline any time for help.",
-          "audio": null
+          "audio": "static/audio/en/faq_help.mp3"
         }
       ],
       "fallback": {
         "text": "Sorry, I did not understand. Tap a picture below to ask.",
-        "audio": null
+        "audio": "static/audio/en/fallback.mp3"
       },
       "ui": {
         "listenAgain": "Listen again",
@@ -174,7 +174,7 @@
             "price"
           ],
           "text": "आज की कीमत के लिए अपने MiTRAA सहायक से पूछें।",
-          "audio": null
+          "audio": "static/audio/hi/faq_price.mp3"
         },
         {
           "id": "help",
@@ -188,12 +188,12 @@
             "help"
           ],
           "text": "मदद के लिए आप कभी भी MiTRAA हेल्पलाइन पर फ़ोन कर सकते हैं।",
-          "audio": null
+          "audio": "static/audio/hi/faq_help.mp3"
         }
       ],
       "fallback": {
         "text": "माफ़ कीजिए, मैं समझ नहीं पाया। नीचे कोई तस्वीर दबाएँ।",
-        "audio": null
+        "audio": "static/audio/hi/fallback.mp3"
       },
       "ui": {
         "listenAgain": "फिर से सुनें",
@@ -269,7 +269,7 @@
             "price"
           ],
           "text": "ଆଜିର ଦାମ ପାଇଁ ଆପଣଙ୍କ MiTRAA ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ।",
-          "audio": null
+          "audio": "static/audio/or/faq_price.mp3"
         },
         {
           "id": "help",
@@ -282,12 +282,12 @@
             "help"
           ],
           "text": "ସାହାଯ୍ୟ ପାଇଁ ଯେକୌଣସି ସମୟରେ MiTRAA ହେଲ୍ପଲାଇନକୁ ଫୋନ୍ କରନ୍ତୁ।",
-          "audio": null
+          "audio": "static/audio/or/faq_help.mp3"
         }
       ],
       "fallback": {
         "text": "କ୍ଷମା କରିବେ, ମୁଁ ବୁଝିପାରିଲି ନାହିଁ। ତଳେ ଏକ ଛବି ଦବାନ୍ତୁ।",
-        "audio": null
+        "audio": "static/audio/or/fallback.mp3"
       },
       "ui": {
         "listenAgain": "ପୁଣି ଶୁଣନ୍ତୁ",
@@ -305,7 +305,7 @@
       "speechLang": "te-IN",
       "confirm": {
         "text": "చాలా బాగుంది! మీరు తెలుగు ఎంచుకున్నారు.",
-        "audio": null
+        "audio": "static/audio/te/confirm.mp3"
       },
       "product": {
         "label": "మా సేవలు",
@@ -362,7 +362,7 @@
             "price"
           ],
           "text": "ఈ రోజు ధర కోసం మీ MiTRAA సహాయకుడిని అడగండి.",
-          "audio": null
+          "audio": "static/audio/te/faq_price.mp3"
         },
         {
           "id": "help",
@@ -374,12 +374,12 @@
             "help"
           ],
           "text": "సహాయం కోసం ఎప్పుడైనా MiTRAA హెల్ప్‌లైన్‌కు ఫోన్ చేయండి.",
-          "audio": null
+          "audio": "static/audio/te/faq_help.mp3"
         }
       ],
       "fallback": {
         "text": "క్షమించండి, నాకు అర్థం కాలేదు. కింద ఒక బొమ్మను నొక్కండి.",
-        "audio": null
+        "audio": "static/audio/te/fallback.mp3"
       },
       "ui": {
         "listenAgain": "మళ్ళీ వినండి",
