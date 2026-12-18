@@ -1,229 +1,453 @@
 /*
- * MiTRAA interactive mascot — crisp artwork + real 3D tilt, springy physics & tap reactions.
+ * MiTRAA 3D penguin mascot (Three.js + GLTFLoader + rigid-limb shader rigging).
+ * Features:
+ *   - Plush fur bumpMap + per-region roughnessMap (glossy sparkling eyes, smooth beak, velvety fur)
+ *   - Studio softbox PMREM lighting + rosy-lavender rim light
+ *   - Rigid shoulder-hinged flippers (zero rubbery flopping)
+ *   - Critically-damped springs (ζ ≈ 1.0) & smooth state blend-in for silky motion
+ *   - Choreographed tap animation: full 360° spin -> excited jump + big smile + sparkles
+ *   - Cheerful small jump + warm smile when speaking
+ *
  * States: idle, waving, thinking, happy, curious, speaking
- *
- *   const m = new Mascot(containerEl);
- *   m.setState('waving');
- *   m.on(fn)                 // fn('tap') on every tap
- *   m.getMouthScreenPos();   // {x, y} px relative to the container
- *
- * Interactions (work on any state):
- *   - move mouse / finger  -> penguin turns in 3D to look at you, light follows
- *   - tap                  -> cycles: hop, spin, wiggle, squish (+ heart/star burst)
- *   - drag                 -> stretch & lean, springs back like jelly when released
- *   - 5 quick taps         -> dizzy spin
- *   - left alone           -> looks around and does little hops now and then
  */
+import * as THREE from './vendor/three.module.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+
+const C = {
+  body:   0x4A3FC2,
+  mid:    0x6E65DE,
+  pale:   0xECE9FC,
+  coral:  0xEE864D,
+};
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (k, dt) => 1 - Math.exp(-k * dt);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const ACTIONS = ['hop', 'spin', 'wiggle', 'squish'];
-const ACTION_LEN = { hop: 0.75, spin: 0.9, wiggle: 0.8, squish: 0.6, dizzy: 1.8, peek: 1.6, minihop: 0.5 };
+const smoothWave = (x) => 0.5 - 0.5 * Math.cos(x);
+const smooth01 = (x) => {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * (3 - 2 * t);
+};
 
 export class Mascot {
   constructor(container) {
     this.container = container;
     this.state = 'idle';
     this.stateTime = 0;
-    this.pointer = { x: 0, y: 0 };      // -1..1 relative to the mascot
-    this.look = { x: 0, y: 0 };         // smoothed look direction
+    this.pointer = new THREE.Vector2(0, 0);
+    this.smoothPtr = new THREE.Vector2(0, 0);
+    this._last = performance.now();
     this.elapsed = 0;
     this.listeners = [];
-    this._last = performance.now();
+    this.mixer = null;
+    this.speechAmp = 0;
+    this.pulseAmp = 0;
 
-    this.action = null;                  // { name, t }
-    this.actionIdx = 0;
-    this.tapTimes = [];
-    this.idleClock = 0;
-    this.nextIdleTrick = 6 + Math.random() * 4;
+    // Interactive drag-spin & choreographed tap animation (spin -> jump + excited smile)
+    this.drag = { active: false, startX: 0, angle: 0, moved: false };
+    this.tapAnim = { active: false, t: 0, spinDur: 0.60, duration: 1.48 };
 
-    // drag spring (offset in px + velocity)
-    this.drag = { on: false, sx: 0, sy: 0, x: 0, y: 0, vx: 0, vy: 0, moved: false };
-    this.squash = { v: 0, vel: 0 };     // springy squash after landing / release
+    // Shared GPU animation uniforms (normalized space: height 0..2.55, centered X/Z)
+    this.u = {
+      uScale:    { value: 1.0 },
+      uOffset:   { value: new THREE.Vector3(0, 0, 0) },
+      uHeadRot:  { value: new THREE.Vector3(0, 0, 0) }, // x=nod, y=yaw, z=tilt
+      uFlipL:    { value: new THREE.Vector2(0, 0) },    // x=z-lift, y=x-swing
+      uFlipR:    { value: new THREE.Vector2(0, 0) },    // x=z-lift, y=x-swing
+      uBeakOpen: { value: 0.0 },
+      uSmile:    { value: 0.0 },
+      uBreathe:  { value: 0.0 },
+    };
 
-    this._build();
+    this.container.innerHTML = '';
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
+    container.appendChild(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    this.camera.position.set(0, 1.35, 8.2);
+    this.camera.lookAt(0, 1.2, 0);
+
+    // Procedural studio softbox environment for glossy eye catchlights & velvety rim sheen
+    this._buildStudioEnv();
+
+    // Crisp 3-point studio lighting
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x382e96, 0.70));
+    const key = new THREE.DirectionalLight(0xfffdf8, 1.45);
+    key.position.set(3.2, 4.8, 5.2);
+    this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffc8f2, 0.90);
+    rim.position.set(-3.4, 3.6, -3.5);
+    this.scene.add(rim);
+
+    this.root = new THREE.Group();
+    this.scene.add(this.root);
+    this.bodyG = new THREE.Group();
+    this.root.add(this.bodyG);
+
+    // Anchors for speech bubble & FX
+    this.mouthAnchor = new THREE.Object3D();
+    this.mouthAnchor.position.set(0, 1.54, 0.78);
+    this.bodyG.add(this.mouthAnchor);
+
+    this.headAnchor = new THREE.Object3D();
+    this.headAnchor.position.set(0, 1.9, 0);
+    this.bodyG.add(this.headAnchor);
+
+    // Soft ground shadow
+    const sh = new THREE.Mesh(
+      new THREE.CircleGeometry(1.15, 40),
+      new THREE.MeshBasicMaterial({ color: C.body, transparent: true, opacity: 0.15 })
+    );
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.y = -0.04;
+    this.scene.add(sh);
+    this.shadow = sh;
+
+    this._buildFx();
+    this._loadModel();
     this._bindEvents();
+    this._resize();
+
+    this._ro = new ResizeObserver(() => this._resize());
+    this._ro.observe(container);
+
     this._loop = this._loop.bind(this);
-    this._raf = requestAnimationFrame(this._loop);
+    this.renderer.setAnimationLoop(this._loop);
   }
 
-  on(fn) { this.listeners.push(fn); }
+  _buildStudioEnv() {
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x2c2564);
 
-  /* ------------------------------------------------------------ build */
-  _build() {
-    this.container.innerHTML = '';
-    const src = new URL('../assets/mascot-cutout.png', import.meta.url).href;
+    const addPanel = (color, pos, scale) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+      );
+      m.position.set(...pos);
+      m.scale.set(...scale);
+      m.lookAt(0, 0, 0);
+      envScene.add(m);
+    };
+    addPanel(0xffffff, [0, 6, 2], [8, 8, 1]);
+    addPanel(0xfff7f0, [5, 3, 5], [5, 5, 1]);
+    addPanel(0xffccf5, [-5, 3, -3], [6, 5, 1]);
+    addPanel(0x8880f0, [0, -5, 2], [10, 10, 1]);
 
-    this.stage = document.createElement('div');
-    this.stage.className = 'mascot-stage';
+    this.scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+  }
 
-    this.shadow = document.createElement('div');
-    this.shadow.className = 'mascot-shadow';
-    this.stage.appendChild(this.shadow);
+  /**
+   * Derive a fine fur bumpMap + smart roughnessMap directly from the albedo texture:
+   * - Dark eye pupils -> glossy (0.14 roughness) so studio softboxes sparkle in the eyes
+   * - Orange beak & feet -> satin smooth (0.38 roughness)
+   * - Plush indigo fur & white belly -> velvety soft (0.78 roughness) with subtle fur bump
+   */
+  _enhanceMaterialMaps(mat) {
+    const map = mat.map;
+    if (!map || !map.image) return;
+    try {
+      const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+      map.anisotropy = Math.min(maxAniso, 8);
+      map.needsUpdate = true;
 
-    this.mover = document.createElement('div');
-    this.mover.className = 'mascot-mover';
+      const size = 512;
+      const srcCanvas = document.createElement('canvas');
+      srcCanvas.width = srcCanvas.height = size;
+      const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+      sctx.drawImage(map.image, 0, 0, size, size);
+      const srcData = sctx.getImageData(0, 0, size, size).data;
 
-    this.body = document.createElement('div');      // gets the 3D rotation
-    this.body.className = 'mascot-body';
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = bumpCanvas.height = size;
+      const bctx = bumpCanvas.getContext('2d');
+      const bumpImg = bctx.createImageData(size, size);
+      const bd = bumpImg.data;
 
-    this.img = document.createElement('img');
-    this.img.className = 'mascot-img';
-    this.img.src = src;
-    this.img.alt = 'MiTRAA penguin mascot — tap or drag me!';
-    this.img.draggable = false;
-    this.img.decoding = 'async';
-    this.body.appendChild(this.img);
+      const roughCanvas = document.createElement('canvas');
+      roughCanvas.width = roughCanvas.height = size;
+      const rctx = roughCanvas.getContext('2d');
+      const roughImg = rctx.createImageData(size, size);
+      const rd = roughImg.data;
 
-    // glossy light that follows the pointer, clipped to the penguin's shape
-    this.sheen = document.createElement('div');
-    this.sheen.className = 'mascot-sheen';
-    this.sheen.style.webkitMaskImage = this.sheen.style.maskImage = `url("${src}")`;
-    this.body.appendChild(this.sheen);
+      for (let i = 0; i < srcData.length; i += 4) {
+        const r = srcData[i] / 255;
+        const g = srcData[i + 1] / 255;
+        const b = srcData[i + 2] / 255;
+        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+        const mx = Math.max(r, g, b);
+        const mn = Math.min(r, g, b);
+        const sat = mx > 0.001 ? (mx - mn) / mx : 0;
 
-    this.mover.appendChild(this.body);
+        // Plush fur height from luminance (eyes & orange beak smoothed flat)
+        const isDarkEye = mx < 0.20;
+        const isOrange = (r - b) > 0.14 && (r - g) > 0.04 && sat > 0.22;
+        const bumpVal = isDarkEye || isOrange ? 128 : Math.max(0, Math.min(255, Math.round(lum * 255)));
+        bd[i] = bd[i + 1] = bd[i + 2] = bumpVal;
+        bd[i + 3] = 255;
 
+        // Smart per-region roughness (green channel used by Three.js roughnessMap)
+        let rough = 0.78;
+        if (isDarkEye) rough = 0.14;
+        else if (isOrange) rough = 0.38;
+        const rv = Math.round(rough * 255);
+        rd[i] = rd[i + 1] = rd[i + 2] = rv;
+        rd[i + 3] = 255;
+      }
+
+      bctx.putImageData(bumpImg, 0, 0);
+      rctx.putImageData(roughImg, 0, 0);
+
+      const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+      bumpTex.flipY = map.flipY;
+      bumpTex.wrapS = map.wrapS;
+      bumpTex.wrapT = map.wrapT;
+
+      const roughTex = new THREE.CanvasTexture(roughCanvas);
+      roughTex.flipY = map.flipY;
+      roughTex.wrapS = map.wrapS;
+      roughTex.wrapT = map.wrapT;
+
+      mat.bumpMap = bumpTex;
+      mat.bumpScale = 0.012;
+      mat.roughnessMap = roughTex;
+      mat.roughness = 1.0; // multiplied by roughnessMap (0.14 eyes, 0.38 beak, 0.78 plush fur)
+      mat.envMapIntensity = 0.85;
+      mat.needsUpdate = true;
+    } catch (_) {
+      // Fallback safely if canvas readback fails
+    }
+  }
+
+  on(fn) {
+    this.listeners.push(fn);
+  }
+
+  /** Optional real-time audio loudness hook (0..1) for smooth lip-sync */
+  setSpeechAmplitude(amp) {
+    this.speechAmp = Math.max(0, Math.min(1, amp || 0));
+  }
+
+  /** Optional TTS word-boundary pulse hook */
+  mouthPulse() {
+    this.pulseAmp = 0.85;
+  }
+
+  _bindEvents() {
+    const dom = this.renderer.domElement;
+    dom.style.cursor = 'grab';
+
+    window.addEventListener('pointermove', (e) => {
+      const r = this.container.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      this.pointer.set(
+        Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)),
+        Math.max(-1, Math.min(1, -(((e.clientY - r.top) / r.height) * 2 - 1)))
+      );
+      if (this.drag.active) {
+        const dx = e.clientX - this.drag.startX;
+        if (Math.abs(dx) > 6) this.drag.moved = true;
+        this.drag.startX = e.clientX;
+        this.drag.angle += dx * 0.014;
+      }
+    });
+
+    dom.addEventListener('pointerdown', (e) => {
+      this.drag.active = true;
+      this.drag.moved = false;
+      this.drag.startX = e.clientX;
+      dom.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!this.drag.active) return;
+      this.drag.active = false;
+      dom.style.cursor = 'grab';
+      if (!this.drag.moved) {
+        this.tapAnim.active = true;
+        this.tapAnim.t = 0;
+        this.listeners.forEach((fn) => fn('tap'));
+      }
+    });
+  }
+
+  _patchMaterial(mat) {
+    const u = this.u;
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, u);
+
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <common>',
+        `#include <common>
+        uniform float uScale;
+        uniform vec3 uOffset;
+        uniform vec3 uHeadRot;
+        uniform vec2 uFlipL;
+        uniform vec2 uFlipR;
+        uniform float uBeakOpen;
+        uniform float uSmile;
+        uniform float uBreathe;
+
+        mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1.,0.,0., 0.,c,-s, 0.,s,c); }
+        mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c,0.,s, 0.,1.,0., -s,0.,c); }
+        mat3 rotZ(float a) { float c = cos(a), s = sin(a); return mat3(c,-s,0., s,c,0., 0.,0.,1.); }
+        `
+      );
+
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <beginnormal_vertex>',
+        `#include <beginnormal_vertex>
+        vec3 _pN = position * uScale + uOffset;
+        float _wHeadN = smoothstep(1.18, 1.44, _pN.y);
+        // Rigid shoulder-hinge masks (w = 1.0 all the way to flipper tips -> zero rubbery flopping)
+        float _wFLn = smoothstep(-0.50, -0.59, _pN.x) * smoothstep(1.24, 1.08, _pN.y) * smoothstep(0.18, 0.30, _pN.y);
+        float _wFRn = smoothstep(0.50, 0.59, _pN.x) * smoothstep(1.24, 1.08, _pN.y) * smoothstep(0.18, 0.30, _pN.y);
+        if (_wFLn > 0.001) {
+          objectNormal = (rotZ(-uFlipL.x * _wFLn) * rotX(uFlipL.y * _wFLn)) * objectNormal;
+        }
+        if (_wFRn > 0.001) {
+          objectNormal = (rotZ(uFlipR.x * _wFRn) * rotX(uFlipR.y * _wFRn)) * objectNormal;
+        }
+        if (_wHeadN > 0.001) {
+          objectNormal = (rotZ(uHeadRot.z * _wHeadN) * rotY(uHeadRot.y * _wHeadN) * rotX(uHeadRot.x * _wHeadN)) * objectNormal;
+        }
+        `
+      );
+
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vec3 p = transformed * uScale + uOffset;
+
+        // 1. Soft organic belly breathing
+        float wBelly = smoothstep(0.22, 0.55, p.y) * smoothstep(1.26, 0.88, p.y) * smoothstep(0.56, 0.32, abs(p.x));
+        p.xz *= 1.0 + uBreathe * wBelly;
+
+        // 2. Left flipper: rigid shoulder hinge at (-0.52, 1.14, -0.04) — w=1.0 all the way to the tip!
+        float wFL = smoothstep(-0.50, -0.59, p.x) * smoothstep(1.24, 1.08, p.y) * smoothstep(0.18, 0.30, p.y);
+        if (wFL > 0.001) {
+          vec3 shL = vec3(-0.52, 1.14, -0.04);
+          p = shL + rotZ(-uFlipL.x * wFL) * rotX(uFlipL.y * wFL) * (p - shL);
+        }
+
+        // 3. Right flipper: rigid shoulder hinge at (+0.52, 1.14, -0.04) — w=1.0 all the way to the tip!
+        float wFR = smoothstep(0.50, 0.59, p.x) * smoothstep(1.24, 1.08, p.y) * smoothstep(0.18, 0.30, p.y);
+        if (wFR > 0.001) {
+          vec3 shR = vec3(0.52, 1.14, -0.04);
+          p = shR + rotZ(uFlipR.x * wFR) * rotX(uFlipR.y * wFR) * (p - shR);
+        }
+
+        // 4. Happy smile: lift beak corners + soft joyful cheek puff
+        if (uSmile > 0.001) {
+          float ax = abs(p.x);
+          float wCorner = smoothstep(0.05, 0.14, ax) * smoothstep(0.26, 0.15, ax)
+                        * smoothstep(0.16, 0.02, abs(p.y - 1.47))
+                        * smoothstep(0.54, 0.68, p.z);
+          float wCheek  = smoothstep(0.14, 0.28, ax) * smoothstep(0.52, 0.32, ax)
+                        * smoothstep(0.18, 0.02, abs(p.y - 1.49))
+                        * smoothstep(0.38, 0.56, p.z);
+          p.y += uSmile * (0.068 * wCorner + 0.034 * wCheek);
+          p.x += sign(p.x) * uSmile * (0.028 * wCorner + 0.018 * wCheek);
+          p.z += uSmile * 0.022 * wCheek;
+        }
+
+        // 5. Subtle beak talking motion
+        float wBeak = smoothstep(0.60, 0.74, p.z) * smoothstep(0.24, 0.05, abs(p.x)) * smoothstep(0.20, 0.04, abs(p.y - 1.48));
+        if (wBeak > 0.001) {
+          float lowerMask = smoothstep(1.54, 1.42, p.y);
+          p.y -= uBeakOpen * 0.068 * wBeak * lowerMask;
+          p.z += uBeakOpen * 0.024 * wBeak;
+        }
+
+        // 6. Head tilt / nod / gaze around neck pivot (0, 1.28, 0)
+        float wHead = smoothstep(1.18, 1.44, p.y);
+        if (wHead > 0.001) {
+          vec3 neck = vec3(0.0, 1.28, 0.0);
+          p = neck + rotZ(uHeadRot.z * wHead) * rotY(uHeadRot.y * wHead) * rotX(uHeadRot.x * wHead) * (p - neck);
+        }
+
+        transformed = (p - uOffset) / uScale;
+        `
+      );
+    };
+    mat.needsUpdate = true;
+  }
+
+  _loadModel() {
+    const loader = new GLTFLoader();
+    const url = new URL('../assets/mascot.glb?v=20261218f', import.meta.url).href;
+    loader.load(
+      url,
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        const targetHeight = 2.55;
+        const scale = targetHeight / (size.y || 1);
+        const offset = new THREE.Vector3(-center.x * scale, -box.min.y * scale, -center.z * scale);
+
+        model.scale.setScalar(scale);
+        model.position.copy(offset);
+
+        this.u.uScale.value = scale;
+        this.u.uOffset.value.copy(offset);
+
+        model.traverse((obj) => {
+          if (obj.isMesh && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach((m) => {
+              this._enhanceMaterialMaps(m);
+              this._patchMaterial(m);
+            });
+          }
+        });
+
+        this.bodyG.add(model);
+        this.model = model;
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          this.mixer = new THREE.AnimationMixer(model);
+          this.mixer.clipAction(gltf.animations[0]).play();
+        }
+      },
+      undefined,
+      (err) => {
+        console.error('Failed to load mascot.glb:', err);
+      }
+    );
+  }
+
+  _buildFx() {
     this.thoughts = [];
     for (let i = 0; i < 3; i++) {
-      const b = document.createElement('span');
-      b.className = 'mascot-thought';
-      b.style.setProperty('--i', i);
-      this.mover.appendChild(b);
+      const b = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08 + i * 0.055, 20, 14),
+        new THREE.MeshBasicMaterial({ color: C.pale, transparent: true, opacity: 0 })
+      );
+      this.scene.add(b);
       this.thoughts.push(b);
     }
 
     this.sparkles = [];
-    for (let i = 0; i < 8; i++) {
-      const s = document.createElement('span');
-      s.className = 'mascot-sparkle';
-      s.dataset.a = ((i / 8) * Math.PI * 2).toFixed(3);
-      s.dataset.r = (42 + (i % 3) * 8).toFixed(1);
-      this.mover.appendChild(s);
+    const sg = new THREE.OctahedronGeometry(0.08);
+    for (let i = 0; i < 10; i++) {
+      const s = new THREE.Mesh(
+        sg,
+        new THREE.MeshBasicMaterial({ color: i % 2 ? C.coral : C.mid, transparent: true, opacity: 0 })
+      );
+      s.userData = { a: (i / 10) * Math.PI * 2, r: 1.55 + (i % 3) * 0.25, y: 1.0 + (i % 4) * 0.45 };
+      this.scene.add(s);
       this.sparkles.push(s);
-    }
-
-    this.rings = [];
-    for (let i = 0; i < 3; i++) {
-      const r = document.createElement('span');
-      r.className = 'mascot-ring';
-      this.mover.appendChild(r);
-      this.rings.push(r);
-    }
-
-    this.stars = [];                                 // dizzy stars
-    for (let i = 0; i < 4; i++) {
-      const s = document.createElement('span');
-      s.className = 'mascot-dizzy';
-      s.textContent = i % 2 ? '★' : '✦';
-      this.mover.appendChild(s);
-      this.stars.push(s);
-    }
-
-    this.fx = document.createElement('div');        // burst particles layer
-    this.fx.className = 'mascot-fx';
-    this.stage.appendChild(this.mover);
-    this.stage.appendChild(this.fx);
-    this.container.appendChild(this.stage);
-  }
-
-  /* ----------------------------------------------------------- events */
-  _bindEvents() {
-    const toLocal = (e) => {
-      const r = this.img.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const span = Math.max(r.width, 200) * 1.4;
-      return { x: clamp((e.clientX - cx) / span, -1, 1), y: clamp((e.clientY - cy) / span, -1, 1) };
-    };
-
-    window.addEventListener('pointermove', (e) => {
-      const p = toLocal(e);
-      this.pointer.x = p.x; this.pointer.y = p.y;
-      this.idleClock = 0;
-      if (this.drag.on) {
-        const dx = e.clientX - this.drag.sx, dy = e.clientY - this.drag.sy;
-        if (Math.hypot(dx, dy) > 8) this.drag.moved = true;
-        // rubber-band: the further you pull, the harder it resists
-        this.drag.x = Math.sign(dx) * Math.min(90, Math.abs(dx) * 0.45);
-        this.drag.y = Math.sign(dy) * Math.min(70, Math.abs(dy) * 0.4);
-      }
-    }, { passive: true });
-
-    this.img.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.drag.on = true; this.drag.moved = false;
-      this.drag.sx = e.clientX; this.drag.sy = e.clientY;
-      this.squash.v = -0.08;                          // little press-in
-      this.img.setPointerCapture?.(e.pointerId);
-    });
-
-    const release = (e) => {
-      if (!this.drag.on) return;
-      this.drag.on = false;
-      if (this.drag.moved) {
-        // fling back: spring takes it from here, plus a boing
-        this.squash.vel += 2.2;
-        this._burst(e, ['✨'], 4);
-      } else {
-        this._tap(e);
-      }
-    };
-    this.img.addEventListener('pointerup', release);
-    this.img.addEventListener('pointercancel', () => { this.drag.on = false; });
-
-    // keyboard access
-    this.img.tabIndex = 0;
-    this.img.setAttribute('role', 'button');
-    this.img.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._tap(null); }
-    });
-  }
-
-  _tap(e) {
-    const now = performance.now();
-    this.tapTimes = this.tapTimes.filter((t) => now - t < 2000);
-    this.tapTimes.push(now);
-
-    if (this.tapTimes.length >= 5) {
-      this.tapTimes = [];
-      this._play('dizzy');
-      this._burst(e, ['💫', '⭐', '✨'], 8);
-    } else {
-      this._play(ACTIONS[this.actionIdx++ % ACTIONS.length]);
-      this._burst(e, ['💜', '⭐', '✨', '💖'], 6);
-    }
-    navigator.vibrate?.(12);
-    this.listeners.forEach((fn) => fn('tap'));
-  }
-
-  _play(name) {
-    if (REDUCED && name !== 'squish') name = 'squish';
-    this.action = { name, t: 0 };
-  }
-
-  /** Emoji burst from the tap point (or the chest when triggered by keyboard). */
-  _burst(e, glyphs, n) {
-    if (REDUCED) return;
-    const cr = this.container.getBoundingClientRect();
-    const ir = this.img.getBoundingClientRect();
-    const x = e && e.clientX ? e.clientX - cr.left : ir.left - cr.left + ir.width / 2;
-    const y = e && e.clientY ? e.clientY - cr.top : ir.top - cr.top + ir.height / 2;
-    for (let i = 0; i < n; i++) {
-      const p = document.createElement('span');
-      p.className = 'mascot-particle';
-      p.textContent = glyphs[i % glyphs.length];
-      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
-      const dist = 60 + Math.random() * 70;
-      p.style.left = `${x}px`;
-      p.style.top = `${y}px`;
-      p.style.setProperty('--dx', `${(Math.cos(ang) * dist).toFixed(0)}px`);
-      p.style.setProperty('--dy', `${(Math.sin(ang) * dist).toFixed(0)}px`);
-      p.style.setProperty('--rot', `${((Math.random() - 0.5) * 120).toFixed(0)}deg`);
-      p.style.animationDelay = `${(i * 25)}ms`;
-      this.fx.appendChild(p);
-      setTimeout(() => p.remove(), 1100 + i * 25);
     }
   }
 
@@ -234,209 +458,301 @@ export class Mascot {
   }
 
   getMouthScreenPos() {
-    const cr = this.container.getBoundingClientRect();
-    const ir = this.img.getBoundingClientRect();
-    if (!ir.width || !ir.height) return { x: cr.width * 0.5, y: cr.height * 0.42 };
-    return { x: ir.left - cr.left + ir.width * 0.435, y: ir.top - cr.top + ir.height * 0.39 };
+    const v = new THREE.Vector3();
+    this.mouthAnchor.getWorldPosition(v);
+    v.project(this.camera);
+    const w = this.container.clientWidth;
+    const h = this.container.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
   }
 
   getHeadScreenPos() {
-    const cr = this.container.getBoundingClientRect();
-    const ir = this.img.getBoundingClientRect();
-    if (!ir.width || !ir.height) return { x: cr.width * 0.5, y: cr.height * 0.3 };
-    return { x: ir.left - cr.left + ir.width * 0.5, y: ir.top - cr.top + ir.height * 0.28 };
+    const v = new THREE.Vector3();
+    this.headAnchor.getWorldPosition(v);
+    v.project(this.camera);
+    const w = this.container.clientWidth;
+    const h = this.container.clientHeight;
+    return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
   }
 
-  /* ------------------------------------------------------------ poses */
+  _resize() {
+    const w = this.container.clientWidth || 1;
+    const h = this.container.clientHeight || 1;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.fov = w / h < 0.8 ? (30 / Math.max(w / h, 0.45)) * 0.8 : 30;
+    this.camera.updateProjectionMatrix();
+    this.renderer.render(this.scene, this.camera);
+  }
+
   _pose(t) {
+    const s = this.state;
     const st = this.stateTime;
-    const p = { y: 0, rot: 0, sx: 1, sy: 1, scale: 1, ry: 0, thoughts: 0, sparkles: 0, rings: 0, dizzy: 0 };
+    const blend = smooth01(st / 0.30); // silky blend-in on every state transition
 
-    const breathe = Math.sin(t * 2.2) * 0.02;
-    p.sx = 1 - breathe * 0.5;
-    p.sy = 1 + breathe;
+    const p = {
+      swayX: Math.sin(t * 1.1) * 0.028,
+      lean: 0,
+      turn: 0,
+      tilt: Math.sin(t * 1.1) * 0.02,
+      bounce: smoothWave(t * 1.7) * 0.018,
+      squash: Math.sin(t * 1.7) * 0.01,
+      breathe: Math.sin(t * 1.7) * 0.022,
+      headNod: Math.sin(t * 1.2) * 0.02,
+      headYaw: Math.sin(t * 0.55) * 0.07,
+      headTilt: Math.sin(t * 0.85) * 0.045,
+      // Poised, calm idle flippers (never floppy)
+      flipL: 0.05 + Math.sin(t * 1.7) * 0.03,
+      flipLx: 0,
+      flipR: 0.05 + Math.sin(t * 1.7 + 0.7) * 0.03,
+      flipRx: 0,
+      beak: 0,
+      smile: 0.28,
+      thoughts: 0,
+      sparkles: 0,
+    };
 
-    switch (this.state) {
-      case 'waving':
-        p.y = -Math.abs(Math.sin(st * 4.5)) * 12;
-        p.rot = Math.sin(st * 5.0) * 6;
-        p.ry = Math.sin(st * 2.5) * 10;
-        p.sy += Math.abs(Math.sin(st * 4.5)) * 0.03;
+    switch (s) {
+      case 'waving': {
+        const w = Math.sin(st * 4.2);
+        p.swayX = Math.sin(st * 2.1) * 0.045 * blend;
+        p.tilt = (0.035 + Math.sin(st * 2.1) * 0.03) * blend;
+        p.turn = Math.sin(st * 2.1) * 0.08 * blend;
+        p.bounce = smoothWave(st * 4.2) * 0.06 * blend;
+        p.squash = -Math.sin(st * 4.2) * 0.016 * blend;
+        // Firm, crisp, friendly wave (no over-bent rubber arms)
+        p.flipR = lerp(p.flipR, 0.38 + w * 0.14, blend);
+        p.flipRx = lerp(0, -0.14 + Math.cos(st * 4.2) * 0.07, blend);
+        p.flipL = lerp(p.flipL, 0.12 + Math.sin(st * 2.1) * 0.04, blend);
+        p.headTilt = lerp(p.headTilt, 0.09 + Math.sin(st * 2.1) * 0.045, blend);
+        p.headYaw = Math.sin(st * 1.8) * 0.07 * blend;
+        p.beak = st < 1.2 ? 0.32 * blend : 0.08;
+        p.smile = lerp(p.smile, 0.85, blend);
         break;
+      }
+
       case 'thinking':
-        p.rot = -7 + Math.sin(st * 1.6) * 2;
-        p.ry = -12;
-        p.y = Math.sin(st * 1.5) * 3;
-        p.thoughts = 1;
+        p.swayX = (-0.04 + Math.sin(st * 1.0) * 0.025) * blend;
+        p.turn = -0.13 * blend;
+        p.tilt = 0.04 * blend;
+        p.headTilt = lerp(p.headTilt, 0.16 + Math.sin(st * 1.2) * 0.035, blend);
+        p.headYaw = -0.16 * blend;
+        p.headNod = (-0.07 + Math.sin(st * 1.2) * 0.03) * blend;
+        p.flipR = lerp(p.flipR, 0.24, blend);
+        p.flipRx = -0.34 * blend;
+        p.flipL = lerp(p.flipL, 0.06, blend);
+        p.smile = lerp(p.smile, 0.0, blend);
+        p.thoughts = blend;
         break;
-      case 'happy':
-        p.y = -Math.abs(Math.sin(st * 8.5)) * 30;
-        p.rot = Math.sin(st * 8.5) * 6;
-        p.sy += Math.sin(st * 17) * 0.05;
-        p.sx -= Math.sin(st * 17) * 0.04;
-        p.sparkles = 1;
+
+      case 'happy': {
+        const hop = smoothWave(st * 5.6);
+        p.bounce = hop * 0.24 * blend;
+        p.squash = (hop - 0.5) * 0.055 * blend;
+        p.swayX = Math.sin(st * 2.8) * 0.055 * blend;
+        p.tilt = Math.sin(st * 2.8) * 0.055 * blend;
+        p.turn = Math.sin(st * 2.8) * 0.1 * blend;
+        p.flipL = lerp(p.flipL, 0.30 + smoothWave(st * 5.6) * 0.15, blend);
+        p.flipR = lerp(p.flipR, 0.30 + smoothWave(st * 5.6 + 0.4) * 0.15, blend);
+        p.headTilt = Math.sin(st * 2.8 + 0.4) * 0.085 * blend;
+        p.headNod = (-0.04 + Math.sin(st * 5.6) * 0.04) * blend;
+        p.beak = 0.42 * blend;
+        p.smile = lerp(p.smile, 1.0, blend);
+        p.sparkles = blend;
         break;
+      }
+
       case 'curious':
-        p.rot = 6 + Math.sin(st * 1.8) * 2;
-        p.ry = 14;
-        p.scale = 1.05;
-        p.y = -3 + Math.sin(st * 2.2) * 2;
+        p.lean = 0.08 * blend;
+        p.swayX = 0.035 * blend;
+        p.tilt = (-0.035 + Math.sin(st * 1.3) * 0.02) * blend;
+        p.headTilt = lerp(p.headTilt, -0.18 + Math.sin(st * 1.3) * 0.04, blend);
+        p.headNod = 0.045 * blend;
+        p.flipL = lerp(p.flipL, 0.15 + Math.sin(st * 1.6) * 0.035, blend);
+        p.flipR = lerp(p.flipR, 0.15 + Math.sin(st * 1.6 + 0.8) * 0.035, blend);
+        p.smile = lerp(p.smile, 0.48, blend);
         break;
-      case 'speaking':
-        p.y = -Math.abs(Math.sin(st * 7.0)) * 9;
-        p.rot = Math.sin(st * 3.5) * 3.5;
-        p.ry = Math.sin(st * 1.7) * 8;
-        p.sy += Math.abs(Math.sin(st * 12)) * 0.035;
-        p.sx -= Math.abs(Math.sin(st * 12)) * 0.025;
-        p.rings = 1;
+
+      case 'speaking': {
+        // Cheerful small jump on start + gentle periodic mini-hop + poised calm arm gestures + warm smile
+        const cycle = st % 2.6;
+        const smallJump = cycle < 0.56 ? Math.pow(Math.sin((cycle / 0.56) * Math.PI), 1.15) * 0.19 : 0;
+        const cadence = smoothWave(st * 3.8) * 0.035;
+        const live = Math.max(this.speechAmp, this.pulseAmp);
+        const synthTalk = 0.16 + smoothWave(st * 9.0) * 0.46 * (0.6 + 0.4 * Math.sin(st * 2.4));
+
+        p.bounce = Math.max(smallJump, cadence) * blend;
+        p.squash = (smallJump > 0.02 ? (smallJump / 0.19 - 0.35) * 0.05 : Math.sin(st * 3.8) * 0.014) * blend;
+        p.swayX = Math.sin(st * 1.7) * 0.04 * blend;
+        p.tilt = Math.sin(st * 1.7) * 0.03 * blend;
+        p.headNod = (Math.sin(st * 3.8) * 0.055 + live * 0.04) * blend;
+        p.headTilt = Math.sin(st * 1.7 + 0.5) * 0.075 * blend;
+        // Firm, graceful speaking gestures (controlled angles, zero floppiness)
+        p.flipL = lerp(p.flipL, 0.12 + smoothWave(st * 2.8) * 0.16 + smallJump * 0.65, blend);
+        p.flipR = lerp(p.flipR, 0.12 + smoothWave(st * 2.8 + 1.9) * 0.16 + smallJump * 0.65, blend);
+        p.flipLx = -0.12 * smoothWave(st * 2.8) * blend;
+        p.flipRx = -0.12 * smoothWave(st * 2.8 + 1.9) * blend;
+        p.beak = (live > 0.04 ? Math.min(1, live * 1.1) : synthTalk) * blend;
+        p.smile = lerp(p.smile, 0.92, blend);
         break;
+      }
+
       default: // idle
-        p.rot = Math.sin(t * 1.1) * 2.5;
-        p.y = Math.sin(t * 2.2) * 4;
+        break;
     }
 
-    // one-shot actions layered on top of the state
-    const a = this.action;
-    if (a) {
-      const k = clamp(a.t / ACTION_LEN[a.name], 0, 1);
-      const bell = Math.sin(k * Math.PI);
-      switch (a.name) {
-        case 'hop':
-          p.y -= bell * 60;
-          p.sy += (k < 0.15 ? -0.12 : bell * 0.08);
-          p.sx -= (k < 0.15 ? -0.1 : bell * 0.06);
-          break;
-        case 'minihop':
-          p.y -= bell * 18;
-          break;
-        case 'spin':
-          p.ry += 360 * (1 - Math.pow(1 - k, 3));
-          p.y -= bell * 25;
-          break;
-        case 'wiggle':
-          p.rot += Math.sin(k * Math.PI * 8) * 12 * (1 - k);
-          p.sx += Math.sin(k * Math.PI * 8) * 0.04 * (1 - k);
-          break;
-        case 'squish':
-          p.sy -= bell * 0.22;
-          p.sx += bell * 0.18;
-          break;
-        case 'peek':
-          p.ry += bell * 28 * (k < 0.5 ? 1 : -1);
-          p.rot += bell * 5;
-          break;
-        case 'dizzy':
-          p.rot += Math.sin(k * Math.PI * 6) * 14 * (1 - k);
-          p.ry += 720 * (1 - Math.pow(1 - Math.min(1, k * 1.6), 3));
-          p.dizzy = 1;
-          break;
-      }
-      if (k >= 1) {
-        if (a.name === 'hop' || a.name === 'spin') this.squash.vel -= 1.6;   // landing boing
-        this.action = null;
+    // Choreographed tap animation:
+    //   Phase 1 (0.00 -> 0.60s): Clean full 360° spin back to facing forward
+    //   Phase 2 (0.60 -> 1.48s): Cushioned excited double-hop + big smile + firm celebratory wing lift
+    if (this.tapAnim.active) {
+      const ta = this.tapAnim.t;
+      const sd = this.tapAnim.spinDur;
+      if (ta < sd) {
+        const u = ta / sd;
+        const lift = Math.sin(u * Math.PI);
+        p.turn = 0;
+        p.swayX = 0;
+        p.tilt = Math.sin(u * Math.PI) * 0.045;
+        p.bounce = lift * 0.06;
+        p.squash = lift * 0.022;
+        p.flipL = 0.28 * lift + 0.12;
+        p.flipR = 0.28 * lift + 0.12;
+        p.flipLx = 0;
+        p.flipRx = 0;
+        p.headTilt = Math.sin(u * Math.PI * 2) * 0.06;
+        p.headYaw = 0;
+        p.smile = 0.9;
+        p.sparkles = 0.85;
+      } else {
+        const j = (ta - sd) / (this.tapAnim.duration - sd); // 0..1
+        p.turn = 0;
+        p.swayX = 0;
+        p.tilt = Math.sin(j * Math.PI * 2) * 0.045;
+        let hop = 0;
+        if (j < 0.58) {
+          hop = Math.pow(Math.sin((j / 0.58) * Math.PI), 1.1) * 0.34;
+        } else {
+          hop = Math.pow(Math.sin(((j - 0.58) / 0.42) * Math.PI), 1.1) * 0.16;
+        }
+        p.bounce = hop;
+        p.squash = hop > 0.02 ? (hop / 0.34 - 0.32) * 0.07 : -0.038;
+        // Firm celebratory wing lifts timed cleanly with the jumps
+        const wingLift = 0.24 + (hop / 0.34) * 0.26;
+        p.flipL = wingLift;
+        p.flipR = wingLift;
+        p.flipLx = -0.12;
+        p.flipRx = -0.12;
+        p.headTilt = Math.sin(j * Math.PI * 3) * 0.10;
+        p.headNod = -0.06 + (hop / 0.34) * 0.05;
+        p.beak = 0.48;
+        p.smile = 1.15;
+        p.sparkles = 1.0;
       }
     }
+
     return p;
   }
 
-  /* ------------------------------------------------------------- loop */
   _loop() {
     const now = performance.now();
-    const dt = Math.min((now - this._last) / 1000, 0.05);
+    const dt = Math.min((now - this._last) / 1000, 0.035);
     this._last = now;
     this.elapsed += dt;
-    this.stateTime += dt;
-    if (this.action) this.action.t += dt;
     const t = this.elapsed;
+    this.stateTime += dt;
 
-    // idle tricks so it never feels static
-    this.idleClock += dt;
-    if (this.state === 'idle' && !this.action && this.idleClock > this.nextIdleTrick) {
-      this._play(Math.random() < 0.5 ? 'peek' : 'minihop');
-      this.idleClock = 0;
-      this.nextIdleTrick = 6 + Math.random() * 5;
+    if (this.mixer) this.mixer.update(dt);
+    this.pulseAmp = lerp(this.pulseAmp, 0, ease(10, dt));
+
+    // Smooth pointer tracking
+    const kp = ease(5.5, dt);
+    this.smoothPtr.x = lerp(this.smoothPtr.x, this.pointer.x, kp);
+    this.smoothPtr.y = lerp(this.smoothPtr.y, this.pointer.y, kp);
+
+    // Advance choreographed tap spin (clean 0 -> 2π in Phase 1, then 0 facing forward during jump)
+    let tapSpinAngle = 0;
+    if (this.tapAnim.active) {
+      this.tapAnim.t += dt;
+      if (this.tapAnim.t >= this.tapAnim.duration) {
+        this.tapAnim.active = false;
+        this.tapAnim.t = 0;
+      } else if (this.tapAnim.t < this.tapAnim.spinDur) {
+        const u = this.tapAnim.t / this.tapAnim.spinDur;
+        const eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        tapSpinAngle = eased * Math.PI * 2;
+      }
+    }
+
+    // Smoothly unwind manual drag-spin when not dragging
+    if (!this.drag.active) {
+      this.drag.angle = lerp(this.drag.angle, 0, ease(5.0, dt));
     }
 
     const p = this._pose(t);
-    const k = ease(12, dt);
-    this.cur = this.cur || { ...p };
+    if (!this.cur) {
+      this.cur = { ...p };
+      this.vel = {};
+      for (const key of Object.keys(p)) this.vel[key] = 0;
+    }
     const c = this.cur;
+    const v = this.vel;
+
+    // Critically-damped springs (damping = 2 * sqrt(stiffness)) -> zero wobble, pure silky fluidity
+    const springKeys = new Set(['bounce', 'swayX', 'tilt', 'headTilt', 'headYaw', 'headNod', 'flipL', 'flipR']);
     for (const key of Object.keys(p)) {
-      // rotations from actions must track exactly, everything else eases
-      c[key] = key === 'ry' && this.action ? p[key] : lerp(c[key], p[key], k);
+      if (springKeys.has(key)) {
+        const stiffness = key.startsWith('flip') ? 64 : (key === 'bounce' && this.tapAnim.active ? 100 : 49);
+        const damping = 2 * Math.sqrt(stiffness); // exact critical damping (ζ = 1.0)
+        const acc = (p[key] - c[key]) * stiffness - v[key] * damping;
+        v[key] += acc * dt;
+        c[key] += v[key] * dt;
+      } else {
+        const rate = key === 'beak' ? ease(14, dt) : ease(7, dt);
+        c[key] = lerp(c[key], p[key], rate);
+      }
     }
-    if (!this.action && Math.abs(c.ry) > 180) c.ry = (((c.ry + 180) % 360) + 360) % 360 - 180;   // unwind after spins
 
-    // look-at-pointer (when not being dragged): real 3D turn
-    const lk = ease(6, dt);
-    this.look.x = lerp(this.look.x, this.pointer.x, lk);
-    this.look.y = lerp(this.look.y, this.pointer.y, lk);
+    // Whole-body motion
+    this.root.position.set(c.swayX, Math.max(0, c.bounce), 0);
+    this.root.rotation.x = c.lean;
+    this.root.rotation.y = c.turn + this.drag.angle + tapSpinAngle + this.smoothPtr.x * 0.14;
+    this.root.rotation.z = c.tilt;
+    this.bodyG.scale.set(1 - c.squash, 1 + c.squash, 1 - c.squash);
+    this.shadow.position.x = c.swayX;
+    this.shadow.scale.setScalar(Math.max(0.6, 1 - Math.max(0, c.bounce) * 0.55));
 
-    // drag spring (Hooke + damping) when released
-    const d = this.drag;
-    if (!d.on) {
-      const ax = -170 * d.x - 14 * d.vx, ay = -170 * d.y - 14 * d.vy;
-      d.vx += ax * dt; d.vy += ay * dt;
-      d.x += d.vx * dt; d.y += d.vy * dt;
-    }
-    // squash spring
-    const sq = this.squash;
-    sq.vel += (-220 * sq.v - 12 * sq.vel) * dt;
-    sq.v += sq.vel * dt;
+    // GPU vertex rig uniforms
+    this.u.uHeadRot.value.set(
+      c.headNod - this.smoothPtr.y * 0.14,
+      c.headYaw + this.smoothPtr.x * 0.26,
+      c.headTilt
+    );
+    this.u.uFlipL.value.set(c.flipL, c.flipLx);
+    this.u.uFlipR.value.set(c.flipR, c.flipRx);
+    this.u.uBeakOpen.value = c.beak;
+    this.u.uSmile.value = c.smile;
+    this.u.uBreathe.value = c.breathe;
 
-    const stretch = Math.hypot(d.x, d.y) / 300;
-    const lean = d.x * 0.18;
-    const sy = c.sy * (1 + sq.v + stretch * 0.4);
-    const sx = c.sx * (1 - sq.v * 0.8 - stretch * 0.15);
-
-    this.mover.style.transform =
-      `translate3d(${(d.x + this.look.x * 6).toFixed(2)}px, ${(c.y + d.y + this.look.y * 4).toFixed(2)}px, 0) ` +
-      `rotate(${(c.rot + lean).toFixed(2)}deg) ` +
-      `scale(${(sx * c.scale).toFixed(4)}, ${(sy * c.scale).toFixed(4)})`;
-
-    const rotY = c.ry + this.look.x * 22;
-    const rotX = -this.look.y * 14;
-    this.body.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
-
-    // light follows pointer; dims when penguin faces away
-    const facing = Math.abs(Math.cos((rotY * Math.PI) / 180));
-    this.sheen.style.setProperty('--lx', `${(50 + this.look.x * 35).toFixed(1)}%`);
-    this.sheen.style.setProperty('--ly', `${(30 + this.look.y * 30).toFixed(1)}%`);
-    this.sheen.style.opacity = (0.55 * facing).toFixed(3);
-    this.img.style.filter =
-      `drop-shadow(${(-this.look.x * 10).toFixed(1)}px 16px 24px rgba(74,63,194,.22)) brightness(${(0.9 + 0.1 * facing).toFixed(3)})`;
-
-    const lift = c.y + d.y;
-    const shadowScale = clamp(1 + lift * 0.008, 0.5, 1.15);
-    this.shadow.style.transform = `translateX(calc(-50% + ${(d.x * 0.6).toFixed(1)}px)) scale(${shadowScale.toFixed(3)})`;
-    this.shadow.style.opacity = (0.25 * shadowScale).toFixed(3);
-
+    // Thought bubbles
+    const hp = new THREE.Vector3();
+    this.headAnchor.getWorldPosition(hp);
     this.thoughts.forEach((b, i) => {
-      const phase = (t * 0.65 + i * 0.25) % 1;
-      b.style.opacity = (c.thoughts * (0.65 + 0.35 * Math.sin(t * 3 + i))).toFixed(3);
-      b.style.transform = `translateY(${(-phase * 8).toFixed(1)}px)`;
+      const phase = (t * 0.55 + i * 0.33) % 1;
+      b.position.set(hp.x + 0.72 + i * 0.26, hp.y + 0.42 + i * 0.28 + Math.sin(phase * Math.PI) * 0.09, hp.z);
+      b.material.opacity = c.thoughts * (0.65 + 0.35 * Math.sin(t * 2.6 + i));
+      b.visible = c.thoughts > 0.02;
     });
 
+    // Sparkles
     this.sparkles.forEach((s, i) => {
-      const a = parseFloat(s.dataset.a) + t * 1.4;
-      const r = parseFloat(s.dataset.r);
-      const pulse = 0.5 + 0.5 * Math.sin(t * 8 + i * 1.7);
-      s.style.opacity = (c.sparkles * pulse).toFixed(3);
-      s.style.transform = `translate(${(Math.cos(a) * r).toFixed(1)}%, ${(Math.sin(a) * r * 0.85).toFixed(1)}%) rotate(${(t * 90 + i * 45).toFixed(0)}deg) scale(${(0.7 + pulse * 0.5).toFixed(2)})`;
+      const d = s.userData;
+      const a = d.a + t * 1.25;
+      s.position.set(Math.cos(a) * d.r, d.y + Math.sin(t * 3.2 + i) * 0.14, Math.sin(a) * d.r * 0.4 + 0.5);
+      s.rotation.set(t * 2.4, t * 1.8, 0);
+      s.material.opacity = c.sparkles * (0.5 + 0.5 * Math.sin(t * 6.5 + i * 1.7));
+      s.visible = c.sparkles > 0.02;
     });
 
-    this.rings.forEach((r, i) => {
-      const phase = (t * 1.2 + i / 3) % 1;
-      r.style.opacity = (c.rings * (1 - phase) * 0.6).toFixed(3);
-      r.style.transform = `translate(-50%, -50%) scale(${(0.4 + phase * 1.5).toFixed(2)})`;
-    });
-
-    this.stars.forEach((s, i) => {
-      const a = t * 5 + (i / 4) * Math.PI * 2;
-      s.style.opacity = c.dizzy.toFixed(3);
-      s.style.transform = `translate(${(Math.cos(a) * 70).toFixed(1)}px, ${(Math.sin(a) * 16).toFixed(1)}px)`;
-    });
-
-    this._raf = requestAnimationFrame(this._loop);
+    this.renderer.render(this.scene, this.camera);
   }
 }

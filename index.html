@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Noto+Sans+Oriya:wght@600;800&family=Noto+Sans+Telugu:wght@600;800&display=swap">
-  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/style.css?v=20261218k">
 </head>
 <body class="screen-intro">
 
   <!-- Top bar: logo + QR -->
   <header class="topbar">
-    <div class="brand">
+    <div id="brand-home" class="brand" role="button" tabindex="0" aria-label="Go to home screen" title="Go to home screen">
       <img id="logo" src="static/assets/mitraa-logo.png" alt="MiTRAA"
            onerror="this.hidden=true; document.getElementById('wordmark').hidden=false;">
       <span id="wordmark" class="wordmark" hidden>MiTRAA</span>
@@ -48,13 +48,19 @@
 
     <!-- Product screen -->
     <section id="product-screen" class="panel" hidden>
+      <p id="brand-tagline" class="brand-tagline"></p>
       <button id="product-btn" class="product-btn">
         <span class="product-icon"><svg viewBox="0 0 24 24"><use href="#i-apps"/></svg></span>
         <span id="product-label" class="product-label">Product</span>
         <span class="product-sound"><svg viewBox="0 0 24 24"><use href="#i-speaker"/></svg></span>
       </button>
-      <div id="svc-preview" class="svc-preview" aria-hidden="true"></div>
-      <button id="change-lang" class="chip"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span></span></button>
+      <div id="svc-preview" class="svc-preview" role="group" aria-label="Services"></div>
+      <div class="hub-actions">
+        <button id="products-open-btn" class="chip accent"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><span></span></button>
+        <button id="hub-mic-btn" class="chip"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg><span></span></button>
+        <button id="change-lang" class="chip"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span></span></button>
+      </div>
+      <div id="hub-voice-out" class="faq-info" hidden></div>
     </section>
 
     <!-- Product walkthrough -->
@@ -63,6 +69,7 @@
         <div id="step-icon" class="step-icon"></div>
         <h2 id="step-title"></h2>
         <p id="step-text"></p>
+        <div id="step-tags" class="step-tags"></div>
         <div id="dots" class="dots"></div>
       </div>
 
@@ -73,18 +80,49 @@
         <button id="next-btn" class="round-btn" aria-label="Next"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
       </div>
       <div id="faq" class="faq"></div>
+      <div id="faq-info" class="faq-info" hidden></div>
       <div id="contact" class="contact" hidden>
         <h3 id="contact-title"></h3>
         <p id="contact-line" class="contact-line"></p>
+        <div id="contact-addrs" class="contact-addrs"></div>
         <div class="contact-btns">
           <a id="contact-call" class="contact-btn"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg><span></span></a>
           <a id="contact-mail" class="contact-btn"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span></span></a>
+          <a id="contact-site" class="contact-btn alt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span></span></a>
           <button id="contact-again" class="contact-btn alt"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg><span></span></button>
         </div>
       </div>
       <button id="home-btn" class="chip"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg><span></span></button>
     </section>
   </main>
+
+  <!-- Live Voice Input / Ask Drawer -->
+  <div id="voice-drawer" class="voice-drawer" hidden>
+    <div class="voice-drawer-inner">
+      <div class="voice-status-row">
+        <button id="voice-mic-toggle" type="button" class="voice-mic-dot" aria-label="Toggle microphone">
+          <svg viewBox="0 0 24 24"><use href="#i-mic"/></svg>
+        </button>
+        <div id="voice-live-text" class="voice-live-text" aria-live="polite"></div>
+        <button id="voice-close" type="button" class="faq-info-close" aria-label="Close">×</button>
+      </div>
+      <form id="voice-form" class="voice-form">
+        <input id="voice-input" type="text" autocomplete="off" placeholder="Speak or type your question…">
+        <button id="voice-send" type="submit" aria-label="Ask">→</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Flagship Products & Offices modal -->
+  <div id="products-modal" class="modal" hidden>
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="products-title">
+      <button id="products-close" class="icon-btn close" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      <h3 id="products-title">Flagship Products</h3>
+      <p id="products-sub" class="products-sub"></p>
+      <div id="products-list" class="products-list"></div>
+      <div id="offices-box" class="offices-box"></div>
+    </div>
+  </div>
 
   <!-- QR modal -->
   <div id="qr-modal" class="modal" hidden>
@@ -127,6 +165,6 @@
     </defs>
   </svg>
 
-  <script type="module" src="static/js/app.js"></script>
+  <script type="module" src="static/js/app.js?v=20261218k"></script></script></script>
 </body>
 </html>

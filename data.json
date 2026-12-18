@@ -1,9 +1,11 @@
 {
   "_readme": "Edit the text below with your real MiTRAA product details. To use your own voice, drop an audio file (mp3/m4a/wav) at the 'audio' path shown. If a file is missing, the phone reads the text aloud with its built-in voice instead.",
   "brand": {
-    "name": "MiTRAA",
+    "name": "MY MiTRAA Technology",
+    "shortName": "MiTRAA",
     "logo": "static/assets/mitraa-logo.png",
-    "color": "#3F37C9"
+    "color": "#4A3FC2",
+    "website": "https://mitratechgroup.com"
   },
   "intro": {
     "bubble": "Hi!",
@@ -35,40 +37,86 @@
           "icon": "ai",
           "title": "Generative AI Solutions",
           "text": "We build smart AI assistants, chatbots and content tools that understand your business and save hours of work every day.",
-          "audio": "static/audio/en/service1.mp3"
+          "audio": "static/audio/en/service1.mp3",
+          "tags": [
+            "LLM Copilots",
+            "Agentic RAG",
+            "AI Workflows"
+          ]
         },
         {
           "icon": "web",
           "title": "Web & Mobile Apps",
           "text": "We design and build fast, beautiful websites and mobile apps for Android and iPhone that your customers will love to use.",
-          "audio": "static/audio/en/service2.mp3"
+          "audio": "static/audio/en/service2.mp3",
+          "tags": [
+            "Web Apps",
+            "iOS & Android",
+            "API Systems"
+          ]
         },
         {
           "icon": "chain",
           "title": "Blockchain (Web3)",
           "text": "We create secure blockchain solutions, smart contracts and digital wallets, so your records stay safe, open and trusted.",
-          "audio": "static/audio/en/service3.mp3"
+          "audio": "static/audio/en/service3.mp3",
+          "tags": [
+            "Smart Contracts",
+            "dApps",
+            "Digital Trust"
+          ]
         },
         {
           "icon": "agile",
           "title": "Enterprise Agile Development",
           "text": "Our agile teams deliver software in small, quick steps, so you see progress every week and can change direction anytime.",
-          "audio": "static/audio/en/service4.mp3"
+          "audio": "static/audio/en/service4.mp3",
+          "tags": [
+            "Agile & SAFe",
+            "DevOps",
+            "CI/CD"
+          ]
         },
         {
           "icon": "shield",
           "title": "Cyber Security",
           "text": "We protect your data, systems and customers from hackers with security checks, monitoring and fast response.",
-          "audio": "static/audio/en/service5.mp3"
+          "audio": "static/audio/en/service5.mp3",
+          "tags": [
+            "Zero Trust",
+            "24/7 SOC",
+            "ISO & SOC2"
+          ]
         },
         {
           "icon": "chart",
           "title": "Enterprise Technology & Performance",
           "text": "We modernise your technology and tune your systems so everything runs faster, smoother and at lower cost. Thank you for listening!",
-          "audio": "static/audio/en/service6.mp3"
+          "audio": "static/audio/en/service6.mp3",
+          "tags": [
+            "Cloud Scale",
+            "Observability",
+            "48h Talent"
+          ]
         }
       ],
       "faq": [
+        {
+          "id": "products",
+          "icon": "star",
+          "question": "Products?",
+          "keywords": [
+            "product",
+            "products",
+            "portfolio",
+            "feelzy",
+            "jarviis",
+            "seekmitra",
+            "apps"
+          ],
+          "text": "Our flagship products include Feelzy for emotional wellness, JARViiS AI for automated software testing, and SeekMITra for travel storytelling.",
+          "audio": "static/audio/en/faq_products.mp3"
+        },
         {
           "id": "price",
           "icon": "coin",
@@ -77,23 +125,30 @@
             "price",
             "cost",
             "how much",
-            "rate"
+            "rate",
+            "quote",
+            "budget"
           ],
-          "text": "Pricing depends on your project — contact us for a free quote.",
-          "audio": null
+          "text": "Pricing is tailored to your project or dedicated team needs — contact us at contact@mitratechgroup.com for a free proposal.",
+          "audio": "static/audio/en/faq_price.mp3"
         },
         {
           "id": "help",
           "icon": "phone",
-          "question": "Help?",
+          "question": "Contact?",
           "keywords": [
             "help",
             "call",
             "contact",
-            "support"
+            "support",
+            "office",
+            "location",
+            "hyderabad",
+            "phone",
+            "email"
           ],
-          "text": "Call us at xxx or email xxx — we are happy to help.",
-          "audio": null
+          "text": "Call us in India at +91 99383 30784 or Canada at +1 226 339 0503, email contact@mitratechgroup.com, or visit our offices in Hyderabad, Ambala, and Kerala.",
+          "audio": "static/audio/en/faq_help.mp3"
         }
       ],
       "fallback": {
@@ -111,8 +166,56 @@
         "contactTitle": "Let's work together",
         "call": "Call",
         "email": "Email",
-        "again": "Watch again"
-      }
+        "again": "Watch again",
+        "productsBtn": "Our Products",
+        "productsTitle": "Flagship Products & Solutions",
+        "officesTitle": "Our Offices",
+        "visitSite": "Website",
+        "tapToHear": "Tap any card to hear Mahi explain it"
+      },
+      "tagline": "Where Intelligence Meets the Real World",
+      "products": [
+        {
+          "id": "feelzy",
+          "name": "feelzy",
+          "badge": "Emotional Wellness",
+          "headline": "Together we rise, together we heal",
+          "desc": "A safe, confidential emotional wellness platform with anonymous sharing and empathetic trained listeners.",
+          "url": "https://www.feelzy.in",
+          "speech": "Feelzy is our emotional wellness platform — a safe, confidential space with empathetic listeners to help people handle stress and loneliness.",
+          "audio": "static/audio/en/prod_feelzy.mp3"
+        },
+        {
+          "id": "jarviis",
+          "name": "JARViiS AI",
+          "badge": "AI Testing",
+          "headline": "The Future of Intelligent Testing",
+          "desc": "Automates end-to-end web, mobile, and API testing with smart regression detection and AI test generation.",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "JARViiS AI is our intelligent testing platform that automates web, mobile, and API testing so teams ship faster with confidence.",
+          "audio": "static/audio/en/prod_jarviis.mp3"
+        },
+        {
+          "id": "seekmitra",
+          "name": "SeekMITra",
+          "badge": "Mobility & Stories",
+          "headline": "Every Journey Tells a Story",
+          "desc": "Captures authentic real-life travel stories and connects people, cities, and cultures.",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "SeekMITra is our mobility and storytelling platform that captures real travel experiences and connects communities.",
+          "audio": "static/audio/en/prod_seekmitra.mp3"
+        },
+        {
+          "id": "staffing",
+          "name": "Talent On Demand",
+          "badge": "Resource Augmentation",
+          "headline": "Pre-vetted engineers deployed in 48 hours",
+          "desc": "Scale your engineering, AI/ML, cloud, and cybersecurity teams rapidly with zero hiring overhead.",
+          "url": "https://mitratechgroup.com/resourceaugmentation",
+          "speech": "With Resource Augmentation, MY MiTRAA deploys pre-vetted AI, cloud, and full-stack engineers to your team within 48 hours.",
+          "audio": "static/audio/en/prod_staffing.mp3"
+        }
+      ]
     },
     "hi": {
       "name": "हिन्दी",
@@ -132,40 +235,86 @@
           "icon": "ai",
           "title": "जनरेटिव AI समाधान",
           "text": "हम स्मार्ट AI सहायक, चैटबॉट और कंटेंट टूल बनाते हैं, जो आपके व्यापार को समझते हैं और रोज़ घंटों का काम बचाते हैं।",
-          "audio": "static/audio/hi/service1.mp3"
+          "audio": "static/audio/hi/service1.mp3",
+          "tags": [
+            "AI कोपायलट",
+            "Agentic RAG",
+            "ऑटोमेशन"
+          ]
         },
         {
           "icon": "web",
           "title": "वेब और मोबाइल ऐप",
           "text": "हम तेज़ और सुंदर वेबसाइट और एंड्रॉइड व आईफ़ोन ऐप बनाते हैं, जिन्हें आपके ग्राहक पसंद करेंगे।",
-          "audio": "static/audio/hi/service2.mp3"
+          "audio": "static/audio/hi/service2.mp3",
+          "tags": [
+            "वेब ऐप्स",
+            "iOS और Android",
+            "API सिस्टम"
+          ]
         },
         {
           "icon": "chain",
           "title": "ब्लॉकचेन (Web3)",
           "text": "हम सुरक्षित ब्लॉकचेन समाधान, स्मार्ट कॉन्ट्रैक्ट और डिजिटल वॉलेट बनाते हैं, ताकि आपका रिकॉर्ड सुरक्षित और भरोसेमंद रहे।",
-          "audio": "static/audio/hi/service3.mp3"
+          "audio": "static/audio/hi/service3.mp3",
+          "tags": [
+            "स्मार्ट कॉन्ट्रैक्ट",
+            "dApps",
+            "डिजिटल भरोसा"
+          ]
         },
         {
           "icon": "agile",
           "title": "एंटरप्राइज़ एजाइल डेवलपमेंट",
           "text": "हमारी एजाइल टीमें छोटे और तेज़ कदमों में सॉफ़्टवेयर देती हैं, ताकि आप हर हफ़्ते प्रगति देख सकें।",
-          "audio": "static/audio/hi/service4.mp3"
+          "audio": "static/audio/hi/service4.mp3",
+          "tags": [
+            "Agile व SAFe",
+            "DevOps",
+            "CI/CD"
+          ]
         },
         {
           "icon": "shield",
           "title": "साइबर सुरक्षा",
           "text": "हम जाँच, निगरानी और तुरंत कार्रवाई से आपके डेटा, सिस्टम और ग्राहकों को हैकरों से बचाते हैं।",
-          "audio": "static/audio/hi/service5.mp3"
+          "audio": "static/audio/hi/service5.mp3",
+          "tags": [
+            "Zero Trust",
+            "24/7 SOC",
+            "ISO व SOC2"
+          ]
         },
         {
           "icon": "chart",
           "title": "एंटरप्राइज़ टेक्नोलॉजी और परफ़ॉर्मेंस",
           "text": "हम आपकी टेक्नोलॉजी को आधुनिक बनाते हैं, ताकि सब कुछ तेज़, आसान और कम खर्च में चले। सुनने के लिए धन्यवाद!",
-          "audio": "static/audio/hi/service6.mp3"
+          "audio": "static/audio/hi/service6.mp3",
+          "tags": [
+            "क्लाउड स्केल",
+            "परफ़ॉर्मेंस",
+            "48h एक्सपर्ट टीम"
+          ]
         }
       ],
       "faq": [
+        {
+          "id": "products",
+          "icon": "star",
+          "question": "उत्पाद?",
+          "keywords": [
+            "उत्पाद",
+            "प्रोडक्ट",
+            "ऐप",
+            "feelzy",
+            "jarviis",
+            "seekmitra",
+            "products"
+          ],
+          "text": "हमारे प्रमुख उत्पाद हैं — इमोशनल वेलनेस के लिए Feelzy, ऑटोमेटेड टेस्टिंग के लिए JARViiS AI, और यात्रा कहानियों के लिए SeekMITra।",
+          "audio": "static/audio/hi/faq_products.mp3"
+        },
         {
           "id": "price",
           "icon": "coin",
@@ -177,22 +326,25 @@
             "कितना",
             "price"
           ],
-          "text": "कीमत आपके प्रोजेक्ट पर निर्भर करती है — मुफ़्त कोटेशन के लिए हमसे संपर्क करें।",
-          "audio": null
+          "text": "कीमत आपके प्रोजेक्ट या टीम की ज़रूरत पर निर्भर करती है — मुफ़्त प्रस्ताव के लिए contact@mitratechgroup.com पर संपर्क करें।",
+          "audio": "static/audio/hi/faq_price.mp3"
         },
         {
           "id": "help",
           "icon": "phone",
-          "question": "मदद?",
+          "question": "संपर्क?",
           "keywords": [
             "मदद",
             "सहायता",
             "फ़ोन",
             "फोन",
-            "help"
+            "संपर्क",
+            "ऑफ़िस",
+            "help",
+            "contact"
           ],
-          "text": "हमें xxx पर कॉल करें या xxx पर ईमेल करें — हम मदद के लिए तैयार हैं।",
-          "audio": null
+          "text": "भारत में +91 99383 30784 पर कॉल करें या contact@mitratechgroup.com पर ईमेल करें। हमारे कार्यालय हैदराबाद, अंबाला और केरल में हैं।",
+          "audio": "static/audio/hi/faq_help.mp3"
         }
       ],
       "fallback": {
@@ -210,8 +362,56 @@
         "contactTitle": "आइए साथ काम करें",
         "call": "कॉल",
         "email": "ईमेल",
-        "again": "फिर से देखें"
-      }
+        "again": "फिर से देखें",
+        "productsBtn": "हमारे उत्पाद",
+        "productsTitle": "प्रमुख उत्पाद और समाधान",
+        "officesTitle": "हमारे कार्यालय",
+        "visitSite": "वेबसाइट",
+        "tapToHear": "सुनने के लिए किसी भी कार्ड को दबाएँ"
+      },
+      "tagline": "जहाँ बुद्धिमत्ता वास्तविक दुनिया से मिलती है",
+      "products": [
+        {
+          "id": "feelzy",
+          "name": "feelzy",
+          "badge": "इमोशनल वेलनेस",
+          "headline": "साथ उठें, साथ स्वस्थ हों",
+          "desc": "तनाव और अकेलेपन में मदद के लिए सुरक्षित, गोपनीय प्लेटफ़ॉर्म और प्रशिक्षित श्रोता।",
+          "url": "https://www.feelzy.in",
+          "speech": "फ़ील्ज़ी हमारा इमोशनल वेलनेस प्लेटफ़ॉर्म है, जहाँ लोग पूरी गोपनीयता के साथ अपनी भावनाएँ साझा कर सकते हैं।",
+          "audio": "static/audio/hi/prod_feelzy.mp3"
+        },
+        {
+          "id": "jarviis",
+          "name": "JARViiS AI",
+          "badge": "AI टेस्टिंग",
+          "headline": "इंटेलिजेंट टेस्टिंग का भविष्य",
+          "desc": "वेब, मोबाइल और API की ऑटोमेटेड एंड-टू-एंड AI टेस्टिंग और तेज़ रिलीज़।",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "जार्विस एआई हमारा स्मार्ट टेस्टिंग प्लेटफ़ॉर्म है जो वेब और मोबाइल ऐप्स की ऑटोमेटेड जाँच करता है।",
+          "audio": "static/audio/hi/prod_jarviis.mp3"
+        },
+        {
+          "id": "seekmitra",
+          "name": "SeekMITra",
+          "badge": "यात्रा और कहानियाँ",
+          "headline": "हर सफ़र एक कहानी कहता है",
+          "desc": "यात्रा के सच्चे अनुभवों और कहानियों से लोगों और शहरों को जोड़ने वाला प्लेटफ़ॉर्म।",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "सीकमित्र यात्रा की सच्ची कहानियों के ज़रिए लोगों और संस्कृतियों को आपस में जोड़ता है।",
+          "audio": "static/audio/hi/prod_seekmitra.mp3"
+        },
+        {
+          "id": "staffing",
+          "name": "Talent On Demand",
+          "badge": "रिसोर्स ऑगमेंटेशन",
+          "headline": "48 घंटों में अनुभवी IT इंजीनियर्स",
+          "desc": "AI, क्लाउड, फुल-स्टैक और साइबर सुरक्षा विशेषज्ञों के साथ अपनी टीम तुरंत बढ़ाएँ।",
+          "url": "https://mitratechgroup.com/resourceaugmentation",
+          "speech": "रिसोर्स ऑगमेंटेशन के तहत हम 48 घंटों में अनुभवी एआई, क्लाउड और सॉफ़्टवेयर इंजीनियर्स आपकी टीम से जोड़ते हैं।",
+          "audio": "static/audio/hi/prod_staffing.mp3"
+        }
+      ]
     },
     "or": {
       "name": "ଓଡ଼ିଆ",
@@ -231,40 +431,86 @@
           "icon": "ai",
           "title": "ଜେନେରେଟିଭ୍ AI ସମାଧାନ",
           "text": "ଆମେ ସ୍ମାର୍ଟ AI ସହାୟକ, ଚାଟବଟ୍ ଏବଂ କଣ୍ଟେଣ୍ଟ ଟୁଲ୍ ତିଆରି କରୁ, ଯାହା ଆପଣଙ୍କ ବ୍ୟବସାୟକୁ ବୁଝେ ଏବଂ ପ୍ରତିଦିନ ଘଣ୍ଟା ଘଣ୍ଟା କାମ ବଞ୍ଚାଏ।",
-          "audio": "static/audio/or/service1.mp3"
+          "audio": "static/audio/or/service1.mp3",
+          "tags": [
+            "AI କୋପାଇଲଟ୍",
+            "Agentic RAG",
+            "ଅଟୋମେସନ୍"
+          ]
         },
         {
           "icon": "web",
           "title": "ୱେବ୍ ଓ ମୋବାଇଲ୍ ଆପ୍",
           "text": "ଆମେ ଦ୍ରୁତ ଓ ସୁନ୍ଦର ୱେବସାଇଟ୍ ଏବଂ ଆଣ୍ଡ୍ରଏଡ୍ ଓ ଆଇଫୋନ୍ ଆପ୍ ତିଆରି କରୁ, ଯାହା ଆପଣଙ୍କ ଗ୍ରାହକ ପସନ୍ଦ କରିବେ।",
-          "audio": "static/audio/or/service2.mp3"
+          "audio": "static/audio/or/service2.mp3",
+          "tags": [
+            "ୱେବ୍ ଆପ୍",
+            "iOS ଓ Android",
+            "API ସିଷ୍ଟମ୍"
+          ]
         },
         {
           "icon": "chain",
           "title": "ବ୍ଲକଚେନ୍ (Web3)",
           "text": "ଆମେ ସୁରକ୍ଷିତ ବ୍ଲକଚେନ୍ ସମାଧାନ, ସ୍ମାର୍ଟ କଣ୍ଟ୍ରାକ୍ଟ ଏବଂ ଡିଜିଟାଲ୍ ୱାଲେଟ୍ ତିଆରି କରୁ, ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ରେକର୍ଡ ସୁରକ୍ଷିତ ଓ ବିଶ୍ୱସନୀୟ ରହେ।",
-          "audio": "static/audio/or/service3.mp3"
+          "audio": "static/audio/or/service3.mp3",
+          "tags": [
+            "ସ୍ମାର୍ଟ କଣ୍ଟ୍ରାକ୍ଟ",
+            "dApps",
+            "ଡିଜିଟାଲ୍ ବିଶ୍ୱାସ"
+          ]
         },
         {
           "icon": "agile",
           "title": "ଏଣ୍ଟରପ୍ରାଇଜ୍ ଏଜାଇଲ୍ ଡେଭଲପମେଣ୍ଟ",
           "text": "ଆମ ଏଜାଇଲ୍ ଟିମ୍ ଛୋଟ ଓ ଶୀଘ୍ର ପଦକ୍ଷେପରେ ସଫ୍ଟୱେର୍ ଦିଏ, ଯାହାଦ୍ୱାରା ଆପଣ ପ୍ରତି ସପ୍ତାହରେ ଅଗ୍ରଗତି ଦେଖିପାରିବେ।",
-          "audio": "static/audio/or/service4.mp3"
+          "audio": "static/audio/or/service4.mp3",
+          "tags": [
+            "Agile ଓ SAFe",
+            "DevOps",
+            "CI/CD"
+          ]
         },
         {
           "icon": "shield",
           "title": "ସାଇବର ସୁରକ୍ଷା",
           "text": "ଆମେ ଯାଞ୍ଚ, ନିରୀକ୍ଷଣ ଏବଂ ଶୀଘ୍ର ପଦକ୍ଷେପ ଦ୍ୱାରା ଆପଣଙ୍କ ଡାଟା, ସିଷ୍ଟମ୍ ଓ ଗ୍ରାହକଙ୍କୁ ହ୍ୟାକରଙ୍କ ଠାରୁ ରକ୍ଷା କରୁ।",
-          "audio": "static/audio/or/service5.mp3"
+          "audio": "static/audio/or/service5.mp3",
+          "tags": [
+            "Zero Trust",
+            "24/7 SOC",
+            "ISO ଓ SOC2"
+          ]
         },
         {
           "icon": "chart",
           "title": "ଏଣ୍ଟରପ୍ରାଇଜ୍ ଟେକ୍ନୋଲୋଜି ଓ ପରଫର୍ମାନ୍ସ",
           "text": "ଆମେ ଆପଣଙ୍କ ଟେକ୍ନୋଲୋଜିକୁ ଆଧୁନିକ କରୁ, ଯାହାଦ୍ୱାରା ସବୁକିଛି ଦ୍ରୁତ, ସହଜ ଓ କମ୍ ଖର୍ଚ୍ଚରେ ଚାଲେ। ଶୁଣିଥିବାରୁ ଧନ୍ୟବାଦ!",
-          "audio": "static/audio/or/service6.mp3"
+          "audio": "static/audio/or/service6.mp3",
+          "tags": [
+            "କ୍ଲାଉଡ୍ ସ୍କେଲ୍",
+            "ପରଫର୍ମାନ୍ସ",
+            "48h ଏକ୍ସପର୍ଟ ଟିମ୍"
+          ]
         }
       ],
       "faq": [
+        {
+          "id": "products",
+          "icon": "star",
+          "question": "ଉତ୍ପାଦ?",
+          "keywords": [
+            "ଉତ୍ପାଦ",
+            "ପ୍ରଡକ୍ଟ",
+            "ଆପ୍",
+            "feelzy",
+            "jarviis",
+            "seekmitra",
+            "products"
+          ],
+          "text": "ଆମର ମୁଖ୍ୟ ଉତ୍ପାଦଗୁଡ଼ିକ ହେଲା Feelzy, ସ୍ୱୟଂଚାଳିତ ଟେଷ୍ଟିଂ ପାଇଁ JARViiS AI, ଏବଂ ଯାତ୍ରା କାହାଣୀ ପାଇଁ SeekMITra।",
+          "audio": "static/audio/or/faq_products.mp3"
+        },
         {
           "id": "price",
           "icon": "coin",
@@ -276,21 +522,24 @@
             "କେତେ",
             "price"
           ],
-          "text": "ମୂଲ୍ୟ ଆପଣଙ୍କ ପ୍ରୋଜେକ୍ଟ ଉପରେ ନିର୍ଭର କରେ — ମାଗଣା କୋଟେସନ୍ ପାଇଁ ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
-          "audio": null
+          "text": "ମୂଲ୍ୟ ଆପଣଙ୍କ ପ୍ରୋଜେକ୍ଟ ଉପରେ ନିର୍ଭର କରେ — ମାଗଣା କୋଟେସନ୍ ପାଇଁ contact@mitratechgroup.com ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+          "audio": "static/audio/or/faq_price.mp3"
         },
         {
           "id": "help",
           "icon": "phone",
-          "question": "ସାହାଯ୍ୟ?",
+          "question": "ଯୋଗାଯୋଗ?",
           "keywords": [
             "ସାହାଯ୍ୟ",
             "ଫୋନ୍",
             "ଫୋନ",
-            "help"
+            "ଯୋଗାଯୋଗ",
+            "ଅଫିସ୍",
+            "help",
+            "contact"
           ],
-          "text": "ଆମକୁ xxx ରେ କଲ୍ କରନ୍ତୁ କିମ୍ବା xxx ରେ ଇମେଲ୍ କରନ୍ତୁ — ଆମେ ସାହାଯ୍ୟ କରିବାକୁ ପ୍ରସ୍ତୁତ।",
-          "audio": null
+          "text": "ଭାରତରେ +91 99383 30784 ରେ କଲ୍ କରନ୍ତୁ କିମ୍ବା contact@mitratechgroup.com ରେ ଇମେଲ୍ କରନ୍ତୁ। ଆମର ଅଫିସ୍ ହାଇଦ୍ରାବାଦ, ଅମ୍ବାଲା ଓ କେରଳରେ ଅଛି।",
+          "audio": "static/audio/or/faq_help.mp3"
         }
       ],
       "fallback": {
@@ -308,8 +557,56 @@
         "contactTitle": "ଆସନ୍ତୁ ଏକାଠି କାମ କରିବା",
         "call": "କଲ୍",
         "email": "ଇମେଲ୍",
-        "again": "ପୁଣି ଦେଖନ୍ତୁ"
-      }
+        "again": "ପୁଣି ଦେଖନ୍ତୁ",
+        "productsBtn": "ଆମ ଉତ୍ପାଦ",
+        "productsTitle": "ମୁଖ୍ୟ ଉତ୍ପାଦ ଓ ସମାଧାନ",
+        "officesTitle": "ଆମ କାର୍ଯ୍ୟାଳୟ",
+        "visitSite": "ୱେବସାଇଟ୍",
+        "tapToHear": "ଶୁଣିବା ପାଇଁ ଯେକୌଣସି କାର୍ଡ ଦବାନ୍ତୁ"
+      },
+      "tagline": "ଯେଉଁଠି ବୁଦ୍ଧିମତ୍ତା ବାସ୍ତବ ଦୁନିଆ ସହ ମିଶେ",
+      "products": [
+        {
+          "id": "feelzy",
+          "name": "feelzy",
+          "badge": "ମାନସିକ ସୁସ୍ଥତା",
+          "headline": "ଏକାଠି ଉଠିବା, ଏକାଠି ସୁସ୍ଥ ହେବା",
+          "desc": "ଚିନ୍ତା ଓ ଏକାକୀପଣ ଦୂର କରିବା ପାଇଁ ଏକ ସୁରକ୍ଷିତ ଓ ଗୋପନୀୟ ପ୍ଲାଟଫର୍ମ।",
+          "url": "https://www.feelzy.in",
+          "speech": "ଫିଲ୍‌ଜି ହେଉଛି ଆମର ମାନସିକ ସୁସ୍ଥତା ପ୍ଲାଟଫର୍ମ, ଯେଉଁଠି ଲୋକମାନେ ସୁରକ୍ଷିତ ଭାବେ ନିଜ ମନକଥା ବାଣ୍ଟିପାରିବେ।",
+          "audio": "static/audio/or/prod_feelzy.mp3"
+        },
+        {
+          "id": "jarviis",
+          "name": "JARViiS AI",
+          "badge": "AI ଟେଷ୍ଟିଂ",
+          "headline": "ସ୍ମାର୍ଟ ସଫ୍ଟୱେର୍ ଟେଷ୍ଟିଂର ଭବିଷ୍ୟତ",
+          "desc": "ୱେବ୍, ମୋବାଇଲ୍ ଓ API ପାଇଁ ସ୍ୱୟଂଚାଳିତ AI ଟେଷ୍ଟିଂ ପ୍ଲାଟଫର୍ମ।",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "ଜାର୍ଭିସ୍ AI ଆମର ସ୍ମାର୍ଟ ଟେଷ୍ଟିଂ ପ୍ଲାଟଫର୍ମ ଯାହା ୱେବ୍ ଓ ମୋବାଇଲ୍ ଆପ୍‌କୁ ଶୀଘ୍ର ଓ ସଠିକ୍ ଭାବେ ପରୀକ୍ଷା କରେ।",
+          "audio": "static/audio/or/prod_jarviis.mp3"
+        },
+        {
+          "id": "seekmitra",
+          "name": "SeekMITra",
+          "badge": "ଯାତ୍ରା ଓ କାହାଣୀ",
+          "headline": "ପ୍ରତିଟି ଯାତ୍ରା ଏକ କାହାଣୀ କହେ",
+          "desc": "ଯାତ୍ରାର ବାସ୍ତବ ଅନୁଭୂତି ଓ କାହାଣୀ ମାଧ୍ୟମରେ ଲୋକଙ୍କୁ ଯୋଡ଼ୁଥିବା ପ୍ଲାଟଫର୍ମ।",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "ସିକ୍‌ମିତ୍ର ଯାତ୍ରାର ସୁନ୍ଦର କାହାଣୀ ମାଧ୍ୟମରେ ଲୋକ ଓ ସହରଗୁଡ଼ିକୁ ଯୋଡ଼ିଥାଏ।",
+          "audio": "static/audio/or/prod_seekmitra.mp3"
+        },
+        {
+          "id": "staffing",
+          "name": "Talent On Demand",
+          "badge": "ରିସୋର୍ସ ଅଗମେଣ୍ଟେସନ୍",
+          "headline": "୪୮ ଘଣ୍ଟାରେ ଦକ୍ଷ IT ଇଞ୍ଜିନିୟର୍",
+          "desc": "AI, କ୍ଲାଉଡ୍ ଓ ସଫ୍ଟୱେର୍ ବିଶେଷଜ୍ଞଙ୍କ ସହ ଆପଣଙ୍କ ଟିମ୍‌କୁ ତୁରନ୍ତ ବଢ଼ାନ୍ତୁ।",
+          "url": "https://mitratechgroup.com/resourceaugmentation",
+          "speech": "ରିସୋର୍ସ ଅଗମେଣ୍ଟେସନ୍ ମାଧ୍ୟମରେ ଆମେ ୪୮ ଘଣ୍ଟାରେ ଦକ୍ଷ ଇଞ୍ଜିନିୟର୍ ଆପଣଙ୍କ ଟିମ୍‌ରେ ଯୋଗାଇଥାଉ।",
+          "audio": "static/audio/or/prod_staffing.mp3"
+        }
+      ]
     },
     "te": {
       "name": "తెలుగు",
@@ -329,40 +626,86 @@
           "icon": "ai",
           "title": "జనరేటివ్ AI పరిష్కారాలు",
           "text": "మీ వ్యాపారాన్ని అర్థం చేసుకుని, రోజూ గంటల పనిని ఆదా చేసే స్మార్ట్ AI సహాయకులు, చాట్‌బాట్‌లు మరియు కంటెంట్ టూల్స్ మేము తయారు చేస్తాము.",
-          "audio": "static/audio/te/service1.mp3"
+          "audio": "static/audio/te/service1.mp3",
+          "tags": [
+            "AI కోపైలట్స్",
+            "Agentic RAG",
+            "ఆటోమేషన్"
+          ]
         },
         {
           "icon": "web",
           "title": "వెబ్ & మొబైల్ యాప్స్",
           "text": "మీ కస్టమర్లు ఇష్టపడే వేగవంతమైన, అందమైన వెబ్‌సైట్‌లు మరియు ఆండ్రాయిడ్, ఐఫోన్ యాప్‌లు మేము తయారు చేస్తాము.",
-          "audio": "static/audio/te/service2.mp3"
+          "audio": "static/audio/te/service2.mp3",
+          "tags": [
+            "వెబ్ యాప్స్",
+            "iOS & Android",
+            "API సిస్టమ్స్"
+          ]
         },
         {
           "icon": "chain",
           "title": "బ్లాక్‌చెయిన్ (Web3)",
           "text": "మీ రికార్డులు సురక్షితంగా, నమ్మకంగా ఉండేలా సురక్షిత బ్లాక్‌చెయిన్ పరిష్కారాలు, స్మార్ట్ కాంట్రాక్ట్‌లు, డిజిటల్ వాలెట్‌లు మేము తయారు చేస్తాము.",
-          "audio": "static/audio/te/service3.mp3"
+          "audio": "static/audio/te/service3.mp3",
+          "tags": [
+            "స్మార్ట్ కాంట్రాక్ట్స్",
+            "dApps",
+            "డిజిటల్ నమ్మకం"
+          ]
         },
         {
           "icon": "agile",
           "title": "ఎంటర్‌ప్రైజ్ ఎజైల్ డెవలప్‌మెంట్",
           "text": "మా ఎజైల్ టీమ్‌లు చిన్న, వేగవంతమైన దశల్లో సాఫ్ట్‌వేర్ అందిస్తాయి, కాబట్టి మీరు ప్రతి వారం పురోగతి చూడవచ్చు.",
-          "audio": "static/audio/te/service4.mp3"
+          "audio": "static/audio/te/service4.mp3",
+          "tags": [
+            "Agile & SAFe",
+            "DevOps",
+            "CI/CD"
+          ]
         },
         {
           "icon": "shield",
           "title": "సైబర్ భద్రత",
           "text": "తనిఖీలు, పర్యవేక్షణ మరియు వేగవంతమైన స్పందనతో మీ డేటా, సిస్టమ్‌లు, కస్టమర్లను హ్యాకర్ల నుండి మేము రక్షిస్తాము.",
-          "audio": "static/audio/te/service5.mp3"
+          "audio": "static/audio/te/service5.mp3",
+          "tags": [
+            "Zero Trust",
+            "24/7 SOC",
+            "ISO & SOC2"
+          ]
         },
         {
           "icon": "chart",
           "title": "ఎంటర్‌ప్రైజ్ టెక్నాలజీ & పనితీరు",
           "text": "మీ టెక్నాలజీని ఆధునీకరించి, అంతా వేగంగా, సులభంగా, తక్కువ ఖర్చుతో నడిచేలా చేస్తాము. విన్నందుకు ధన్యవాదాలు!",
-          "audio": "static/audio/te/service6.mp3"
+          "audio": "static/audio/te/service6.mp3",
+          "tags": [
+            "క్లౌడ్ స్కేల్",
+            "పెర్ఫార్మెన్స్",
+            "48h నిపుణుల టీమ్"
+          ]
         }
       ],
       "faq": [
+        {
+          "id": "products",
+          "icon": "star",
+          "question": "ఉత్పత్తులు?",
+          "keywords": [
+            "ఉత్పత్తులు",
+            "ప్రొడక్ట్స్",
+            "యాప్స్",
+            "feelzy",
+            "jarviis",
+            "seekmitra",
+            "products"
+          ],
+          "text": "మా ప్రధాన ఉత్పత్తులు — ఎమోషనల్ వెల్‌నెస్ కోసం Feelzy, ఆటోమేటెడ్ టెస్టింగ్ కోసం JARViiS AI, మరియు ప్రయాణ కథల కోసం SeekMITra.",
+          "audio": "static/audio/te/faq_products.mp3"
+        },
         {
           "id": "price",
           "icon": "coin",
@@ -373,20 +716,24 @@
             "డబ్బు",
             "price"
           ],
-          "text": "ధర మీ ప్రాజెక్ట్‌పై ఆధారపడి ఉంటుంది — ఉచిత కొటేషన్ కోసం మమ్మల్ని సంప్రదించండి.",
-          "audio": null
+          "text": "ధర మీ ప్రాజెక్ట్ అవసరాలపై ఆధారపడి ఉంటుంది — ఉచిత కొటేషన్ కోసం contact@mitratechgroup.com కు సంప్రదించండి.",
+          "audio": "static/audio/te/faq_price.mp3"
         },
         {
           "id": "help",
           "icon": "phone",
-          "question": "సహాయం?",
+          "question": "సంప్రదించండి?",
           "keywords": [
             "సహాయం",
             "ఫోన్",
-            "help"
+            "కాల్",
+            "ఆఫీస్",
+            "హైదరాబాద్",
+            "help",
+            "contact"
           ],
-          "text": "మాకు xxx కు కాల్ చేయండి లేదా xxx కు ఈమెయిల్ చేయండి — సహాయం చేయడానికి మేము సిద్ధంగా ఉన్నాము.",
-          "audio": null
+          "text": "భారతదేశంలో +91 99383 30784 కు కాల్ చేయండి లేదా contact@mitratechgroup.com కు ఈమెయిల్ చేయండి. మా కార్యాలయాలు హైదరాబాద్, అంబాలా మరియు కేరళలో ఉన్నాయి.",
+          "audio": "static/audio/te/faq_help.mp3"
         }
       ],
       "fallback": {
@@ -404,13 +751,82 @@
         "contactTitle": "కలిసి పని చేద్దాం",
         "call": "కాల్",
         "email": "ఈమెయిల్",
-        "again": "మళ్ళీ చూడండి"
-      }
+        "again": "మళ్ళీ చూడండి",
+        "productsBtn": "మా ఉత్పత్తులు",
+        "productsTitle": "ప్రధాన ఉత్పత్తులు & పరిష్కారాలు",
+        "officesTitle": "మా కార్యాలయాలు",
+        "visitSite": "వెబ్‌సైట్",
+        "tapToHear": "వినడానికి ఏదైనా కార్డును నొక్కండి"
+      },
+      "tagline": "మేధస్సు వాస్తవ ప్రపంచాన్ని కలిసే చోటు",
+      "products": [
+        {
+          "id": "feelzy",
+          "name": "feelzy",
+          "badge": "ఎమోషనల్ వెల్‌నెస్",
+          "headline": "కలిసి ఎదుగుదాం, కలిసి స్వస్థత పొందుదాం",
+          "desc": "ఒత్తిడి మరియు ఒంటరితనాన్ని ఎదుర్కోవడానికి సురక్షితమైన, గోప్యమైన వేదిక.",
+          "url": "https://www.feelzy.in",
+          "speech": "ఫీల్జీ మా ఎమోషనల్ వెల్‌నెస్ ప్లాట్‌ఫారమ్ — ఇది భావాలను సురక్షితంగా పంచుకునేందుకు సహాయపడుతుంది.",
+          "audio": "static/audio/te/prod_feelzy.mp3"
+        },
+        {
+          "id": "jarviis",
+          "name": "JARViiS AI",
+          "badge": "AI టెస్టింగ్",
+          "headline": "ఇంటెలిజెంట్ టెస్టింగ్ భవిష్యత్తు",
+          "desc": "వెబ్, మొబైల్ మరియు API ల కోసం ఆటోమేటెడ్ ఎండ్-టు-ఎండ్ AI టెస్టింగ్ ప్లాట్‌ఫారమ్.",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "జార్విస్ ఏఐ వెబ్ మరియు మొబైల్ యాప్స్ టెస్టింగ్‌ను ఆటోమేట్ చేసి వేగంగా విడుదల చేయడంలో సహాయపడుతుంది.",
+          "audio": "static/audio/te/prod_jarviis.mp3"
+        },
+        {
+          "id": "seekmitra",
+          "name": "SeekMITra",
+          "badge": "ప్రయాణం & కథలు",
+          "headline": "ప్రతి ప్రయాణం ఒక కథ చెబుతుంది",
+          "desc": "నిజ జీవిత ప్రయాణ అనుభవాలను, కథలను పంచుకుంటూ ప్రజలను కలిపే వేదిక.",
+          "url": "https://mitratechgroup.com/portfolio",
+          "speech": "సీక్‌మిత్ర ప్రయాణ అనుభవాలను కథలుగా మార్చి ప్రజలను, నగరాలను కలుపుతుంది.",
+          "audio": "static/audio/te/prod_seekmitra.mp3"
+        },
+        {
+          "id": "staffing",
+          "name": "Talent On Demand",
+          "badge": "రిసోర్స్ ఆగ్మెంటేషన్",
+          "headline": "48 గంటల్లో నిపుణులైన IT ఇంజనీర్లు",
+          "desc": "AI, క్లౌడ్ మరియు ఫుల్-స్టాక్ నిపుణులతో మీ టీమ్‌ను వేగంగా విస్తరించండి.",
+          "url": "https://mitratechgroup.com/resourceaugmentation",
+          "speech": "రిసోర్స్ ఆగ్మెంటేషన్ ద్వారా 48 గంటల్లోనే నిపుణులైన ఏఐ మరియు సాఫ్ట్‌వేర్ ఇంజనీర్లను మీ టీమ్‌కు అందిస్తాము.",
+          "audio": "static/audio/te/prod_staffing.mp3"
+        }
+      ]
     }
   },
   "contact": {
-    "phone": "xxx",
-    "email": "xxx",
-    "website": "xxx"
+    "company": "MY MiTRAA Technology Pvt. Ltd.",
+    "phone": "+91 99383 30784",
+    "phoneCA": "+1 (226) 339-0503",
+    "email": "contact@mitratechgroup.com",
+    "infoEmail": "info@mitratechgroup.com",
+    "website": "mitratechgroup.com",
+    "websiteUrl": "https://mitratechgroup.com/",
+    "whatsapp": "https://whatsapp.com/channel/0029VbCDjPB9mrGj7VqUaZ3H",
+    "linkedin": "https://www.linkedin.com/company/mitra-technology-pvt-ltd/",
+    "instagram": "https://www.instagram.com/mymitraa/",
+    "offices": [
+      {
+        "zone": "South A · Hyderabad",
+        "addr": "3rd Floor, 303, Vedas Vintage, Madhapur, Hyderabad"
+      },
+      {
+        "zone": "North · Ambala",
+        "addr": "Plot No. 446 (HN3), HSIIDC Growth Centre, Sector 2, Saha, Ambala – 133104"
+      },
+      {
+        "zone": "South B · Kerala",
+        "addr": "Thirumangalath, Kavungappara, Palakkad P.O., Malappuram – 673641"
+      }
+    ]
   }
 }
